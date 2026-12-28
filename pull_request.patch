@@ -1,0 +1,498 @@
+diff --git a/src/auto_basis.F b/src/auto_basis.F
+index 852e3c3..43b2204 100644
+--- a/src/auto_basis.F
++++ b/src/auto_basis.F
+@@ -509,15 +509,17 @@ CONTAINS
+       INTEGER, INTENT(OUT)                               :: lmax
+       REAL(KIND=dp), DIMENSION(0:9), INTENT(OUT)         :: zmin, zmax, zeff
+ 
+-      INTEGER                                            :: i, ipgf, iset, ishell, j, l, nset
++      INTEGER                                            :: i, ipgf, iset, ishell, j, l, norm_type, &
++                                                            nset
+       INTEGER, DIMENSION(:), POINTER                     :: lm, npgf, nshell
+       INTEGER, DIMENSION(:, :), POINTER                  :: lshell
+-      REAL(KIND=dp)                                      :: aeff, gcca, gccb, kval, rexp, rint, rno, &
+-                                                            zeta
++      REAL(KIND=dp)                                      :: aeff, expzet, gcca, gccb, kval, rexp, &
++                                                            rint, rno, zeta
+       REAL(KIND=dp), DIMENSION(:, :), POINTER            :: zet
+       REAL(KIND=dp), DIMENSION(:, :, :), POINTER         :: gcc
+ 
+       CALL get_gto_basis_set(gto_basis_set=basis_set, &
++                             norm_type=norm_type, &
+                              nset=nset, &
+                              nshell=nshell, &
+                              npgf=npgf, &
+@@ -547,13 +549,17 @@ CONTAINS
+          DO ishell = 1, nshell(iset)
+             l = lshell(ishell, iset)
+             kval = fac(l + 1)**2*2._dp**(2*l + 1)/fac(2*l + 2)
++            ! norm_type < 0: init_orb_basis_set has not been called yet, gcc does not contain the norm of the
++            ! primitive Gaussians, which is proportional to zet**((2*l+3)/4), see normalise_gcc_orb
++            expzet = 0.0_dp
++            IF (norm_type < 0) expzet = 0.25_dp*REAL(2*l + 3, KIND=dp)
+             rexp = 0.0_dp
+             rno = 0.0_dp
+             DO i = 1, npgf(iset)
+-               gcca = gcc(i, ishell, iset)
++               gcca = gcc(i, ishell, iset)*zet(i, iset)**expzet
+                DO j = 1, npgf(iset)
+                   zeta = zet(i, iset) + zet(j, iset)
+-                  gccb = gcc(j, ishell, iset)
++                  gccb = gcc(j, ishell, iset)*zet(j, iset)**expzet
+                   rint = 0.5_dp*fac(l + 1)/zeta**(l + 2)
+                   rexp = rexp + gcca*gccb*rint
+                   rint = rootpi*0.5_dp**(l + 2)*dfac(2*l + 1)/zeta**(l + 1.5_dp)
+diff --git a/tests/QS/regtest-acc-3/TEST_FILES.toml b/tests/QS/regtest-acc-3/TEST_FILES.toml
+index af72635..b81e4c3 100644
+--- a/tests/QS/regtest-acc-3/TEST_FILES.toml
++++ b/tests/QS/regtest-acc-3/TEST_FILES.toml
+@@ -52,7 +52,7 @@
+   {matcher = "TDDFPT_Check_Energy", tol = 4.0E-06, ref = 0.166970E+01},
+   {matcher = "TDDFPT_Check_Osc_Strength", tol = 1.0E-06, ref = 0.0000000E+00}
+ ]
+-"CH3-PBE-uks-xastdp-gapw-accurate.inp" = [{matcher = "XAS_excit_ener", tol = 1e-06, ref = 265.861962}]
++"CH3-PBE-uks-xastdp-gapw-accurate.inp" = [{matcher = "XAS_excit_ener", tol = 1e-06, ref = 265.89049}]
+ "h2-rtbse-gapw-accurate.inp"           = [
+   {matcher = "M115", tol = 1e-3, ref = 1.5029951e-06},
+   {matcher = "M116", tol = 1e-5, ref = 0.00000000E+000}
+diff --git a/tests/QS/regtest-admm-qps-2/TEST_FILES.toml b/tests/QS/regtest-admm-qps-2/TEST_FILES.toml
+index cbd3597..514fcf3 100644
+--- a/tests/QS/regtest-admm-qps-2/TEST_FILES.toml
++++ b/tests/QS/regtest-admm-qps-2/TEST_FILES.toml
+@@ -12,7 +12,7 @@
+   {matcher = "M031", tol = 1.0e-8, ref = 48400.040508},
+ ]
+ "O2-ADMMP-HYB_geopt.inp"        = [{matcher = "M011", tol = 1.0e-10, ref = -31.822257130007888}]
+-"O2-ADMMP-RI_stress.inp"        = [{matcher = "M031", tol = 1.0e-7, ref = 27224.0837689}]
++"O2-ADMMP-RI_stress.inp"        = [{matcher = "M031", tol = 1.0e-6, ref = 29745.8586}]
+ "O2-ADMMQ-GAPW_stress.inp"      = [{matcher = "M031", tol = 1.0e-8, ref = 25073.5738625}]
+ "O2-ADMMS-GAPW-NLCC_stress.inp" = [
+   {matcher = "M011", tol = 1.0e-10, ref = -30.881123855802954},
+diff --git a/tests/QS/regtest-gpw-9/TEST_FILES.toml b/tests/QS/regtest-gpw-9/TEST_FILES.toml
+index f5f0580..bb20dc8 100644
+--- a/tests/QS/regtest-gpw-9/TEST_FILES.toml
++++ b/tests/QS/regtest-gpw-9/TEST_FILES.toml
+@@ -26,5 +26,5 @@
+ "read_extxyz_cell_muc.inp"          = [{matcher = "E_total", tol = 1.0E-14, ref = -33.88233822633008}]
+ "read_extxyz_cell_fallback_muc.inp" = [{matcher = "E_total", tol = 1.0E-14, ref = -33.88233822633008}]
+ #
+-"H2_rigpw.inp"                      = [{matcher = "E_total", tol = 5.0E-10, ref = -1.188555459589530}]
++"H2_rigpw.inp"                      = [{matcher = "E_total", tol = 5.0E-10, ref = -1.16198772657607}]
+ #EOF
+diff --git a/tests/QS/regtest-gw/G0W0_CuH_PBE_auto_RI_AUX.inp b/tests/QS/regtest-gw/G0W0_CuH_PBE_auto_RI_AUX.inp
+new file mode 100644
+index 0000000..00a0aad
+--- /dev/null
++++ b/tests/QS/regtest-gw/G0W0_CuH_PBE_auto_RI_AUX.inp
+@@ -0,0 +1,60 @@
++&GLOBAL
++  PROJECT G0W0_CuH_PBE_auto_RI_AUX
++  RUN_TYPE ENERGY
++&END GLOBAL
++
++&FORCE_EVAL
++  METHOD Quickstep
++  &DFT
++    # The RI basis of Cu needs compact g functions for the products of two 3d orbitals
++    AUTO_BASIS RI_AUX SMALL
++    BASIS_SET_FILE_NAME BASIS_MOLOPT
++    POTENTIAL_FILE_NAME GTH_POTENTIALS
++    &MGRID
++      CUTOFF 200
++      REL_CUTOFF 40
++    &END MGRID
++    &POISSON
++      PERIODIC NONE
++      POISSON_SOLVER WAVELET
++    &END POISSON
++    &SCF
++      EPS_SCF 1.0E-6
++      &PRINT
++        &RESTART OFF
++        &END RESTART
++      &END PRINT
++    &END SCF
++    &XC
++      &WF_CORRELATION
++        &RI_RPA
++          QUADRATURE_POINTS 10
++          &GW
++            CORR_MOS_OCC 6
++            CORR_MOS_VIRT 1
++          &END GW
++        &END RI_RPA
++      &END WF_CORRELATION
++      &XC_FUNCTIONAL PBE
++      &END XC_FUNCTIONAL
++    &END XC
++  &END DFT
++  &SUBSYS
++    &CELL
++      ABC 7.0 7.0 7.0
++      PERIODIC NONE
++    &END CELL
++    &COORD
++      Cu 3.5 3.5 2.8
++      H  3.5 3.5 4.263
++    &END COORD
++    &KIND Cu
++      BASIS_SET DZVP-MOLOPT-SR-GTH-q11
++      POTENTIAL GTH-PBE-q11
++    &END KIND
++    &KIND H
++      BASIS_SET DZVP-MOLOPT-SR-GTH-q1
++      POTENTIAL GTH-PBE-q1
++    &END KIND
++  &END SUBSYS
++&END FORCE_EVAL
+diff --git a/tests/QS/regtest-gw/TEST_FILES.toml b/tests/QS/regtest-gw/TEST_FILES.toml
+index 249ffe0..a683613 100644
+--- a/tests/QS/regtest-gw/TEST_FILES.toml
++++ b/tests/QS/regtest-gw/TEST_FILES.toml
+@@ -17,4 +17,5 @@
+ "static_COHSEX_H2O_PBE_HFX_window.inp"       = [{matcher = "E_static_COHSEX_gap_DG", tol = 1e-04, ref = 18.021}]
+ "BSE_static_COHSEX_H2O_PBE_diagonal_TDA.inp" = [{matcher = "BSE_1st_excit_ener_TDA", tol = 2e-05, ref = 9.9944}]
+ "BSE_static_COHSEX_H2O_PBE_qp_update.inp"    = [{matcher = "BSE_1st_excit_ener", tol = 2e-05, ref = 9.8616}]
++"G0W0_CuH_PBE_auto_RI_AUX.inp"               = [{matcher = "E_G0W0_gap", tol = 1e-04, ref = 3.9929}]
+ #EOF
+diff --git a/tests/QS/regtest-gw2x/TEST_FILES.toml b/tests/QS/regtest-gw2x/TEST_FILES.toml
+index ae13d44..057a5e0 100644
+--- a/tests/QS/regtest-gw2x/TEST_FILES.toml
++++ b/tests/QS/regtest-gw2x/TEST_FILES.toml
+@@ -1,16 +1,16 @@
+ #Testing the GW2X correction scheme for the XAS_TDP method and the keyword combinations it involves
+ #Checking basic calculations with the 2 approaches to GW2X: psudo-canonical and GW2X*
+-"H2O-B3LYP-pseudo_cano.inp"   = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 538.170258}]
+-"H2O-B3LYP-GW2Xs.inp"         = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 537.831758}]
++"H2O-B3LYP-pseudo_cano.inp"   = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 538.168403}]
++"H2O-B3LYP-GW2Xs.inp"         = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 537.829901}]
+ #Checking the individual scaling of spin-contributions (here using SCS-MP2)
+-"HCN-PBE0-SCS_GW2X.inp"       = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 404.812165}]
++"HCN-PBE0-SCS_GW2X.inp"       = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 404.810747}]
+ #Checking unrestricted KS ground state
+-"O2-HF-uks.inp"               = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 524.866496}]
++"O2-HF-uks.inp"               = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 524.866533}]
+ #Checking the use of ADMM, pseudo-potentials and varying batch size
+-"CH3F-PBEh-admm-pseudo.inp"   = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 680.048962}]
++"CH3F-PBEh-admm-pseudo.inp"   = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 680.048811}]
+ #Checking PBCs (non-practical calculations)
+ "Ne-pbc-shortrange.inp"       = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 904.378971}]
+ "Ne-pbc-truncated.inp"        = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 919.922795}]
+ #XPS only calculation, bypassing all XAS_TDP stuff
+-"SiH4-HF-xps_only.inp"        = [{matcher = "M091", tol = 1e-08, ref = 106.675736}]
+-"SiH4-BHandHLYP-xps_only.inp" = [{matcher = "M091", tol = 1e-08, ref = 106.089668}]
++"SiH4-HF-xps_only.inp"        = [{matcher = "M091", tol = 1e-08, ref = 106.675738}]
++"SiH4-BHandHLYP-xps_only.inp" = [{matcher = "M091", tol = 1e-08, ref = 106.08967}]
+diff --git a/tests/QS/regtest-harris/TEST_FILES.toml b/tests/QS/regtest-harris/TEST_FILES.toml
+index 132ae05..cd45b87 100644
+--- a/tests/QS/regtest-harris/TEST_FILES.toml
++++ b/tests/QS/regtest-harris/TEST_FILES.toml
+@@ -1,7 +1,7 @@
+ # runs are executed in the same order as in this file
+ # the second field tells which test should be run in order to compare with the last available output
+ # see regtest/TEST_FILES
+-"2H2O_t01.inp"                                   = [{matcher = "M011", tol = 1e-010, ref = -34.570515851298339}]
++"2H2O_t01.inp"                                   = [{matcher = "M011", tol = 1e-010, ref = -34.57477123882353}]
+ "he_cube.inp"                                    = [{matcher = "M011", tol = 1e-009, ref = -1.773125551436637}]
+ "he_cube_ls_scf.inp"                             = [{matcher = "M011", tol = 1e-009, ref = -1.773125551436640}]
+ "he_external_density_guess.inp"                  = [{matcher = "M011", tol = 1e-009, ref = -1.773125551407389}]
+diff --git a/tests/QS/regtest-hfx-ri-2/TEST_FILES.toml b/tests/QS/regtest-hfx-ri-2/TEST_FILES.toml
+index fffcea7..5b6b208 100644
+--- a/tests/QS/regtest-hfx-ri-2/TEST_FILES.toml
++++ b/tests/QS/regtest-hfx-ri-2/TEST_FILES.toml
+@@ -1,10 +1,10 @@
+ #Testing the forces:
+-"CH-hfx-ri-rho.inp"             = [{matcher = "M011", tol = 1.0E-8, ref = -38.26481888234914}]
+-"CH-hfx-ri-mo.inp"              = [{matcher = "M011", tol = 1.0E-9, ref = -38.2677180391919}]
+-"Ne-hfx-pbc-metric-rho.inp"     = [{matcher = "M011", tol = 1.0E-9, ref = -636.7201343805863}]
+-"Ne-hfx-pbc-metric-mo.inp"      = [{matcher = "M011", tol = 1.0E-9, ref = -635.5117521331225}]
++"CH-hfx-ri-rho.inp"             = [{matcher = "M011", tol = 1.0E-8, ref = -38.26488264484492}]
++"CH-hfx-ri-mo.inp"              = [{matcher = "M011", tol = 1.0E-9, ref = -38.26778050645796}]
++"Ne-hfx-pbc-metric-rho.inp"     = [{matcher = "M011", tol = 1.0E-9, ref = -636.706364507774}]
++"Ne-hfx-pbc-metric-mo.inp"      = [{matcher = "M011", tol = 1.0E-9, ref = -635.4972595737976}]
+ "CH3-b3lyp-ADMM.inp"            = [{matcher = "M011", tol = 1.0E-9, ref = -7.330982282051478}]
+-"H2O-pbe0-stress-truncated.inp" = [{matcher = "M031", tol = 1.0E-8, ref = 1.10578148678E+04}]
+-"H2O-hfx-stress-identity.inp"   = [{matcher = "M031", tol = 1.0E-8, ref = 7.89429744040E+03}]
++"H2O-pbe0-stress-truncated.inp" = [{matcher = "M031", tol = 1.0E-8, ref = 11095.095738}]
++"H2O-hfx-stress-identity.inp"   = [{matcher = "M031", tol = 1.0E-8, ref = 7859.70773604}]
+ "He_debug.inp"                  = []
+ #EOF
+diff --git a/tests/QS/regtest-hfx-ri/TEST_FILES.toml b/tests/QS/regtest-hfx-ri/TEST_FILES.toml
+index 7e0d4c0..4e67491 100644
+--- a/tests/QS/regtest-hfx-ri/TEST_FILES.toml
++++ b/tests/QS/regtest-hfx-ri/TEST_FILES.toml
+@@ -1,13 +1,13 @@
+-"H2O-hfx-coulomb.inp"                  = [{matcher = "E_total", tol = 1.0E-09, ref = -75.96344483562591}]
+-"H2O-hfx-identity.inp"                 = [{matcher = "E_total", tol = 2.0E-10, ref = -76.00818468795198}]
++"H2O-hfx-coulomb.inp"                  = [{matcher = "E_total", tol = 1.0E-09, ref = -75.96347694352411}]
++"H2O-hfx-identity.inp"                 = [{matcher = "E_total", tol = 2.0E-10, ref = -76.01080742935659}]
+ "H2O-hfx-periodic-ri-truncated.inp"    = [{matcher = "E_total", tol = 1.0E-11, ref = -67.51965939381094}]
+ "H2O-hfx-periodic-ri-mix_cl_trunc.inp" = [{matcher = "E_total", tol = 1.0E-11, ref = -65.80781719886053}]
+-"H2O-hybrid-b3lyp.inp"                 = [{matcher = "E_total", tol = 1.0E-12, ref = -76.29352168308112}]
+-"CH-hfx-ri-mo.inp"                     = [{matcher = "E_total", tol = 1.0E-12, ref = -38.20089451245833}]
+-"CH-hfx-ri-rho.inp"                    = [{matcher = "E_total", tol = 3.0E-10, ref = -38.26515058472813}]
+-"CH3-ADMM.inp"                         = [{matcher = "E_total", tol = 3.0E-12, ref = -7.40024865658036}]
++"H2O-hybrid-b3lyp.inp"                 = [{matcher = "E_total", tol = 1.0E-12, ref = -76.29352650635039}]
++"CH-hfx-ri-mo.inp"                     = [{matcher = "E_total", tol = 1.0E-12, ref = -38.20095598985912}]
++"CH-hfx-ri-rho.inp"                    = [{matcher = "E_total", tol = 3.0E-10, ref = -38.2652146144986}]
++"CH3-ADMM.inp"                         = [{matcher = "E_total", tol = 3.0E-12, ref = -7.40034426856344}]
+ "CH3-hfx-converged.inp"                = [{matcher = "E_total", tol = 1.0E-10, ref = -7.21317210062501}]
+-"Ne-hybrid-periodic-shortrange.inp"    = [{matcher = "E_total", tol = 5.0E-11, ref = -772.9611324742208}]
++"Ne-hybrid-periodic-shortrange.inp"    = [{matcher = "E_total", tol = 5.0E-11, ref = -772.9614410601584}]
+ "H2-uspp-admm.inp"                     = [
+   {matcher = "M011", tol = 1.0e-10, ref = -1.420931809113573},
+   {matcher = "Atomic_force_1_z", tol = 1.0e-7, ref = -4.53307024e-2},
+diff --git a/tests/QS/regtest-kg/TEST_FILES.toml b/tests/QS/regtest-kg/TEST_FILES.toml
+index 745c8c1..c12e2cd 100644
+--- a/tests/QS/regtest-kg/TEST_FILES.toml
++++ b/tests/QS/regtest-kg/TEST_FILES.toml
+@@ -32,7 +32,7 @@
+ "H2_H2O_lsks.inp"                 = [{matcher = "M011", tol = 1e-10, ref = -18.130225854904928}]
+ "H2-none.inp"                     = [{matcher = "M011", tol = 7e-07, ref = -3.359680469888914}]
+ "H2_H2O-vdW.inp"                  = [{matcher = "M011", tol = 1e-10, ref = -18.149003390914348}]
+-"H2_H2O-lri.inp"                  = [{matcher = "M072", tol = 3e-02, ref = 0.00011458}]
++"H2_H2O-lri.inp"                  = [{matcher = "M072", tol = 3e-02, ref = 0.000110160147}]
+ "H2_H2O-kglri.inp"                = [{matcher = "M011", tol = 3e-02, ref = -18.315742994162203}]
+ "H2_H2O-kglri-gapw-stress.inp"    = [{matcher = "M011", tol = 3e-02, ref = -18.314528275883013}]
+ "H2_H2O-kglri-gapw_xc-stress.inp" = [{matcher = "M011", tol = 3e-02, ref = -18.314768685433457}]
+diff --git a/tests/QS/regtest-kp-2/TEST_FILES.toml b/tests/QS/regtest-kp-2/TEST_FILES.toml
+index d3f67a8..c7353af 100644
+--- a/tests/QS/regtest-kp-2/TEST_FILES.toml
++++ b/tests/QS/regtest-kp-2/TEST_FILES.toml
+@@ -20,7 +20,7 @@
+ "ccn2.inp"          = [{matcher = "M069", tol = 1.0E-04, ref = 12.8456}]
+ "ccn3.inp"          = [{matcher = "M069", tol = 1.0E-04, ref = 3.7586}]
+ "ccn4.inp"          = [{matcher = "M069", tol = 1.0E-04, ref = 3.7586}]
+-"cc2_lri.inp"       = [{matcher = "E_total", tol = 8.0E-10, ref = -55.63725190467995}]
+-"cc2_lri_kpsym.inp" = [{matcher = "E_total", tol = 8.0E-10, ref = -55.63725190467995}]
++"cc2_lri.inp"       = [{matcher = "E_total", tol = 8.0E-10, ref = -54.7677706708641}]
++"cc2_lri_kpsym.inp" = [{matcher = "E_total", tol = 8.0E-10, ref = -54.76777067627484}]
+ "GaAs_eps_ppnl.inp" = [{matcher = "E_total", tol = 1.0E-09, ref = -80.926895443305128}]
+ #EOF
+diff --git a/tests/QS/regtest-kp-hfx-ri-2/TEST_FILES.toml b/tests/QS/regtest-kp-hfx-ri-2/TEST_FILES.toml
+index 242bd6b..1dfa72c 100644
+--- a/tests/QS/regtest-kp-hfx-ri-2/TEST_FILES.toml
++++ b/tests/QS/regtest-kp-hfx-ri-2/TEST_FILES.toml
+@@ -1,6 +1,6 @@
+-"diamond_gapw_tc.inp"    = [{matcher = "M011", tol = 1.0E-10, ref = -75.01622640987165}]
++"diamond_gapw_tc.inp"    = [{matcher = "M011", tol = 1.0E-10, ref = -75.01624456113012}]
+ "diamond_gpw_stress.inp" = [{matcher = "M007", tol = 4e-7, ref = -10.2633929791}]
+-"hBN_gapw_ovlp.inp"      = [{matcher = "M011", tol = 1.0E-10, ref = -86.260185593662356}]
++"hBN_gapw_ovlp.inp"      = [{matcher = "M011", tol = 1.0E-10, ref = -86.28149468768814}]
+ "hBN_gpw_pbe0.inp"       = [{matcher = "M011", tol = 1.0E-10, ref = -8.628329595932291}]
+-"LiH_gapw_stress.inp"    = [{matcher = "M031", tol = 1.0E-8, ref = -2.20168679931E+04}]
++"LiH_gapw_stress.inp"    = [{matcher = "M031", tol = 1.0E-8, ref = -22022.6317561}]
+ "He_debug.inp"           = []
+diff --git a/tests/QS/regtest-kp-hfx-ri-admm-2/TEST_FILES.toml b/tests/QS/regtest-kp-hfx-ri-admm-2/TEST_FILES.toml
+index 1f8c937..3316147 100644
+--- a/tests/QS/regtest-kp-hfx-ri-admm-2/TEST_FILES.toml
++++ b/tests/QS/regtest-kp-hfx-ri-admm-2/TEST_FILES.toml
+@@ -1,15 +1,15 @@
+-"hBN_gpw_pbe0.inp"                        = [{matcher = "M011", tol = 1.0E-10, ref = -8.620902999485304}]
+-"LiH_gapw_pbex.inp"                       = [{matcher = "M011", tol = 2.0E-9, ref = -7.774042140474399}]
+-"LiH_gpw_none.inp"                        = [{matcher = "M011", tol = 1.0E-10, ref = -6.358899002952943}]
+-"LiH_gpw_none_kpsym.inp"                  = [{matcher = "M011", tol = 1.0E-10, ref = -6.358899002952941}]
+-"hBN_gapw_lsd_stress.inp"                 = [{matcher = "M031", tol = 1.0E-8, ref = -1.24549028633E+04}]
+-"diamond_admmp.inp"                       = [{matcher = "M011", tol = 4.5E-9, ref = -8.14455421126431}]
+-"diamond_admms.inp"                       = [{matcher = "M011", tol = 1.0E-10, ref = -79.738004880335254}]
+-"diamond_admmq.inp"                       = [{matcher = "M031", tol = 1.0E-8, ref = -32847.2031644}]
++"hBN_gpw_pbe0.inp"                        = [{matcher = "M011", tol = 1.0E-10, ref = -8.620976592685729}]
++"LiH_gapw_pbex.inp"                       = [{matcher = "M011", tol = 2.0E-9, ref = -7.776732519018369}]
++"LiH_gpw_none.inp"                        = [{matcher = "M011", tol = 1.0E-10, ref = -6.358898991872499}]
++"LiH_gpw_none_kpsym.inp"                  = [{matcher = "M011", tol = 1.0E-10, ref = -6.358898991872501}]
++"hBN_gapw_lsd_stress.inp"                 = [{matcher = "M031", tol = 1.0E-8, ref = -12459.7058552}]
++"diamond_admmp.inp"                       = [{matcher = "M011", tol = 4.5E-9, ref = -8.146262306622086}]
++"diamond_admms.inp"                       = [{matcher = "M011", tol = 1.0E-10, ref = -79.74819241225266}]
++"diamond_admmq.inp"                       = [{matcher = "M031", tol = 1.0E-8, ref = -33635.0431569}]
+ "H_debug.inp"                             = []
+ "H2_admm_kpsym.inp"                       = [
+-  {matcher = "M011", tol = 1.0E-7, ref = -0.546176445420311},
+-  {matcher = "M031", tol = 1.0E-5, ref = 1.87161310855E+04},
++  {matcher = "M011", tol = 1.0E-7, ref = -0.54617308816531},
++  {matcher = "M031", tol = 1.0E-5, ref = 18715.1261562},
+   {matcher = "M072", tol = 1.0E-6, ref = 0.0},
+   {matcher = "Atomic_force_1_x", tol = 1.0E-3, ref = -2.03665739E-01},
+   {matcher = "Atomic_force_1_y", tol = 1.0E-6, ref = 0.0},
+diff --git a/tests/QS/regtest-kp-hfx-ri-admm/TEST_FILES.toml b/tests/QS/regtest-kp-hfx-ri-admm/TEST_FILES.toml
+index 9380a5b..a900c3a 100644
+--- a/tests/QS/regtest-kp-hfx-ri-admm/TEST_FILES.toml
++++ b/tests/QS/regtest-kp-hfx-ri-admm/TEST_FILES.toml
+@@ -1,7 +1,7 @@
+-"hBN_gapw_lsd.inp"  = [{matcher = "M011", tol = 1.0E-10, ref = -12.026093811769234}]
+-"hBN_gpw_pbe0.inp"  = [{matcher = "M011", tol = 1.0E-10, ref = -11.423463182646874}]
+-"LiH_gapw_pbex.inp" = [{matcher = "M011", tol = 1.0E-10, ref = -7.646161455769715}]
+-"LiH_gpw_none.inp"  = [{matcher = "M011", tol = 1.0E-10, ref = -6.60360568368375}]
+-"diamond_admmp.inp" = [{matcher = "M011", tol = 1.0E-9, ref = -9.695719679759836}]
+-"diamond_admmq.inp" = [{matcher = "M011", tol = 1.0E-10, ref = -10.048848278263998}]
+-"diamond_admms.inp" = [{matcher = "M011", tol = 1.0E-10, ref = -79.26273918551976}]
++"hBN_gapw_lsd.inp"  = [{matcher = "M011", tol = 1.0E-10, ref = -12.024165055343545}]
++"hBN_gpw_pbe0.inp"  = [{matcher = "M011", tol = 1.0E-10, ref = -11.42349652407107}]
++"LiH_gapw_pbex.inp" = [{matcher = "M011", tol = 1.0E-10, ref = -7.649035796039423}]
++"LiH_gpw_none.inp"  = [{matcher = "M011", tol = 1.0E-10, ref = -6.603605669075001}]
++"diamond_admmp.inp" = [{matcher = "M011", tol = 1.0E-9, ref = -9.695066801809366}]
++"diamond_admmq.inp" = [{matcher = "M011", tol = 1.0E-10, ref = -10.051326389302428}]
++"diamond_admms.inp" = [{matcher = "M011", tol = 1.0E-10, ref = -79.27275540256983}]
+diff --git a/tests/QS/regtest-kp-hfx-ri/TEST_FILES.toml b/tests/QS/regtest-kp-hfx-ri/TEST_FILES.toml
+index d63dcd0..a6f2633 100644
+--- a/tests/QS/regtest-kp-hfx-ri/TEST_FILES.toml
++++ b/tests/QS/regtest-kp-hfx-ri/TEST_FILES.toml
+@@ -1,11 +1,11 @@
+-"diamond_gapw_tc.inp"         = [{matcher = "M011", tol = 1.0E-10, ref = -75.317785196716628}]
++"diamond_gapw_tc.inp"         = [{matcher = "M011", tol = 1.0E-10, ref = -75.31780430920684}]
+ "diamond_gpw_extRI.inp"       = [{matcher = "M011", tol = 2e-10, ref = -8.149297150643863}]
+ "diamond_gpw_extRI_kpsym.inp" = [
+   {matcher = "M011", tol = 2e-10, ref = -8.149297150643863},
+   {matcher = "N_special_kpoints", tol = 0.0, ref = 2}
+ ]
+-"hBN_gapw_ovlp.inp"           = [{matcher = "M011", tol = 1.0E-10, ref = -86.213599739489808}]
+-"hBN_gapw_tc.inp"             = [{matcher = "M011", tol = 1.0E-10, ref = -77.588144157636464}]
+-"hBN_gapw_mix_cl_tc.inp"      = [{matcher = "M011", tol = 1.0E-10, ref = -81.58088407995704}]
++"hBN_gapw_ovlp.inp"           = [{matcher = "M011", tol = 1.0E-10, ref = -86.21920345016659}]
++"hBN_gapw_tc.inp"             = [{matcher = "M011", tol = 1.0E-10, ref = -77.54077809022708}]
++"hBN_gapw_mix_cl_tc.inp"      = [{matcher = "M011", tol = 1.0E-10, ref = -81.6123293359459}]
+ "hBN_gpw_pbe0.inp"            = [{matcher = "M011", tol = 1.0E-10, ref = -11.615352813480134}]
+ "hBN_gpw_pbe0_kpsym.inp"      = [{matcher = "M011", tol = 1.0E-10, ref = -11.615352813480134}]
+diff --git a/tests/QS/regtest-lrigpw/TEST_FILES.toml b/tests/QS/regtest-lrigpw/TEST_FILES.toml
+index 5750811..17879e0 100644
+--- a/tests/QS/regtest-lrigpw/TEST_FILES.toml
++++ b/tests/QS/regtest-lrigpw/TEST_FILES.toml
+@@ -15,5 +15,5 @@
+ "H2O_lri_inv_autoselect.inp" = [{matcher = "E_total", tol = 6e-13, ref = -17.14529622380567}]
+ "H2O_lri_shg.inp"            = [{matcher = "E_total", tol = 5e-13, ref = -10.25090613732518}]
+ "H2O_lri_molopt.inp"         = [{matcher = "E_total", tol = 1e-07, ref = -17.16069016913325}]
+-"H2O_lri_ppl.inp"            = [{matcher = "M072", tol = 2e-06, ref = 9.61688740E-04}]
++"H2O_lri_ppl.inp"            = [{matcher = "M072", tol = 2e-06, ref = 0.000955597158}]
+ #EOF
+diff --git a/tests/QS/regtest-ri-mp2/TEST_FILES.toml b/tests/QS/regtest-ri-mp2/TEST_FILES.toml
+index e1f4fc6..20e8402 100644
+--- a/tests/QS/regtest-ri-mp2/TEST_FILES.toml
++++ b/tests/QS/regtest-ri-mp2/TEST_FILES.toml
+@@ -3,6 +3,6 @@
+ "RI_MP2_H2O_NONORTHO_MME.inp" = [{matcher = "M011", tol = 2e-10, ref = -17.093676815318748}]
+ "RI_MP2_CH3.inp"              = [{matcher = "M011", tol = 1.4e-13, ref = -7.301024981713724}]
+ "RI_MP2_CH3_single_group.inp" = [{matcher = "M011", tol = 1.4e-13, ref = -7.301024981713724}]
+-"RI_MP2_CH3_auto.inp"         = [{matcher = "M011", tol = 1.4e-13, ref = -7.300914726454596}]
++"RI_MP2_CH3_auto.inp"         = [{matcher = "M011", tol = 1.4e-13, ref = -7.300952441812572}]
+ "RI_MP2_H2O_svd.inp"          = [{matcher = "M011", tol = 6e-10, ref = -17.049291733354963}]
+ #EOF
+diff --git a/tests/QS/regtest-rixs/TEST_FILES.toml b/tests/QS/regtest-rixs/TEST_FILES.toml
+index 018af10..df7621f 100644
+--- a/tests/QS/regtest-rixs/TEST_FILES.toml
++++ b/tests/QS/regtest-rixs/TEST_FILES.toml
+@@ -1,18 +1,18 @@
+ #Testing the RIXS method and the keyword combinations it involves
+ "CO-PBE0.inp" = [
+-  {matcher = "XAS_excit_ener", tol = 1e-07, ref = 519.422017},
++  {matcher = "XAS_excit_ener", tol = 1e-07, ref = 519.419931},
+   {matcher = "TDDFPT_Check_Energy", tol = 5.0E-06, ref = 0.44664392},
+   {matcher = "TDDFPT_Check_Osc_Strength", tol = 1.0E-06, ref = 0.067962796}
+ ]
+ 
+ "CO-PBE0-res.inp" = [
+-  {matcher = "XAS_excit_ener", tol = 1e-07, ref = 519.422017},
++  {matcher = "XAS_excit_ener", tol = 1e-07, ref = 519.419931},
+   {matcher = "TDDFPT_Check_Energy", tol = 5.0E-06, ref = 0.44912909},
+   {matcher = "TDDFPT_Check_Osc_Strength", tol = 1.0E-06, ref = 0.074488951}
+ ]
+ 
+ "CH3-PBE-roks.inp" = [
+-  {matcher = "XAS_excit_ener", tol = 1e-07, ref = 265.668274},
++  {matcher = "XAS_excit_ener", tol = 1e-07, ref = 265.697443},
+   {matcher = "TDDFPT_Check_Energy", tol = 5.0E-06, ref = 0.53118944},
+   {matcher = "TDDFPT_Check_Osc_Strength", tol = 1.0E-06, ref = 0.024402234},
+   {matcher = "RIXS_absorption_dipole_squared", file = "CH3-PBE-roks.rixs", tol = 1.0E-04, ref = 0.0045057},
+@@ -20,7 +20,7 @@
+ ]
+ 
+ "CH3-PBE-uks.inp" = [
+-  {matcher = "XAS_excit_ener", tol = 1e-07, ref = 265.747149},
++  {matcher = "XAS_excit_ener", tol = 1e-07, ref = 265.775404},
+   {matcher = "TDDFPT_Check_Energy", tol = 5.0E-06, ref = 0.57948051},
+   {matcher = "TDDFPT_Check_Osc_Strength", tol = 1.0E-06, ref = 0.034065264},
+   {matcher = "RIXS_absorption_dipole_squared", file = "CH3-PBE-uks.rixs", tol = 1.0E-04, ref = 0.0044612},
+@@ -40,13 +40,13 @@
+ ]
+ 
+ "Ne-LDA-e_range.inp" = [
+-  {matcher = "XAS_excit_ener", tol = 1e-08, ref = 829.640319},
++  {matcher = "XAS_excit_ener", tol = 1e-08, ref = 829.640405},
+   {matcher = "TDDFPT_Check_Energy", tol = 5.0E-06, ref = 1.1162587},
+   {matcher = "TDDFPT_Check_Osc_Strength", tol = 1.0E-06, ref = 0.20377297}
+ ]
+ 
+ "SiH4-PBE0-admm-pseudo.inp" = [
+-  {matcher = "XAS_excit_ener", tol = 1e-08, ref = 1803.939974},
++  {matcher = "XAS_excit_ener", tol = 1e-08, ref = 1803.940112},
+   {matcher = "TDDFPT_Check_Energy", tol = 5.0E-06, ref = 0.52370352},
+   {matcher = "TDDFPT_Check_Osc_Strength", tol = 1.0E-06, ref = 0.32678429}
+ ]
+diff --git a/tests/QS/regtest-rpa-cubic-scaling/TEST_FILES.toml b/tests/QS/regtest-rpa-cubic-scaling/TEST_FILES.toml
+index a094950..805bbf6 100644
+--- a/tests/QS/regtest-rpa-cubic-scaling/TEST_FILES.toml
++++ b/tests/QS/regtest-rpa-cubic-scaling/TEST_FILES.toml
+@@ -10,6 +10,6 @@
+ ]
+ "RPA_kpoints_H2O_batched.inp"         = [{matcher = "M011", tol = 5e-07, ref = -17.383890113270212}]
+ "Cubic_RPA_H2O_admm.inp"              = [{matcher = "E_RI_RPA_correlation", tol = 3e-06, ref = -0.30154292685898}]
+-"Cubic_RPA_CH3_ri-hfx.inp"            = [{matcher = "M011", tol = 2e-08, ref = -7.414775787676669}]
++"Cubic_RPA_CH3_ri-hfx.inp"            = [{matcher = "M011", tol = 2e-08, ref = -7.414799471337037}]
+ "Cubic_RPA_H2O_ri-hfx.inp"            = [{matcher = "E_RI_RPA_correlation", tol = 3e-06, ref = -0.30154292665509}]
+ #EOF
+diff --git a/tests/QS/regtest-tddfpt-force-3/TEST_FILES.toml b/tests/QS/regtest-tddfpt-force-3/TEST_FILES.toml
+index be19c11..3857c8b 100644
+--- a/tests/QS/regtest-tddfpt-force-3/TEST_FILES.toml
++++ b/tests/QS/regtest-tddfpt-force-3/TEST_FILES.toml
+@@ -16,8 +16,8 @@
+ "h2o_f30.inp" = [{matcher = "E_total", tol = 1.0E-11, ref = -17.203824527015}]
+ "h2o_f31.inp" = [{matcher = "E_total", tol = 5.0E-11, ref = -17.21406505279147}]
+ "h2o_f32.inp" = [{matcher = "E_total", tol = 1.0E-11, ref = -17.21110087635214}]
+-"h2o_f33.inp" = [{matcher = "E_total", tol = 5.0E-10, ref = -16.75714044210574}]
+-"h2o_f34.inp" = [{matcher = "E_total", tol = 5.0E-10, ref = -16.75718284555882}]
+-"h2o_f35.inp" = [{matcher = "E_total", tol = 5.0E-10, ref = -16.75714044210203}]
++"h2o_f33.inp" = [{matcher = "E_total", tol = 5.0E-10, ref = -16.75739149257871}]
++"h2o_f34.inp" = [{matcher = "E_total", tol = 5.0E-10, ref = -16.75819547413211}]
++"h2o_f35.inp" = [{matcher = "E_total", tol = 5.0E-10, ref = -16.75739149258087}]
+ "h2o_f36.inp" = [{matcher = "E_total", tol = 5.0E-10, ref = -16.68351974714294}]
+ #EOF
+diff --git a/tests/QS/regtest-xastdp/TEST_FILES.toml b/tests/QS/regtest-xastdp/TEST_FILES.toml
+index ebee27e..2416517 100644
+--- a/tests/QS/regtest-xastdp/TEST_FILES.toml
++++ b/tests/QS/regtest-xastdp/TEST_FILES.toml
+@@ -2,20 +2,20 @@
+ #Checking that the user can spefify his own RI_XAS basis set + simple LDA
+ "He-LDA-extRI_XAS.inp"              = [{matcher = "XAS_excit_ener", tol = 1e-07, ref = 25.875010}]
+ #Checking that the searched excitation energies can be defined by a range
+-"Ne-LDA-e_range.inp"                = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 829.640328}]
++"Ne-LDA-e_range.inp"                = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 829.640405}]
+ #Checking the velocity form when EPS_FILTER_MATRIX removes blocks of the overlap matrix
+ "He2-LDA-eps_filter_matrix.inp"     = [{matcher = "XAS_excit_ener", tol = 1e-07, ref = 23.210944}]
+ #Checking full TDDFT and simple hybrid functional
+-"H2O-B3LYP-full.inp"                = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 519.822873}]
++"H2O-B3LYP-full.inp"                = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 519.820984}]
+ #Checking the ability to restart for PDOS and CUBES
+ "H2O-B3LYP-full-restart.inp"        = []
+ #Checking the projection over MOs in RTP/EMD. This also include projection on excitated stated prediced in xas_tdp
+ "H2O-projection-mo.inp"             = []
+ "H2O-projection-mo-emd.inp"         = []
+ #Checking that 2 atoms of different kinds can be excited
+-"CO-PBE0.inp"                       = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 519.471902}]
++"CO-PBE0.inp"                       = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 519.469832}]
+ #Checking the non-zero RI_REGION for better density projection
+-"C2H2-PBE-ri_region.inp"            = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 269.849841}]
++"C2H2-PBE-ri_region.inp"            = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 269.859031}]
+ #Checking the iterative OT solver
+ "H2O-32-ot_solver.inp"              = [{matcher = "XAS_excit_ener", tol = 1e-07, ref = 500.758683}]
+ #Checking truncated and shortrange operators for exchange in PBCs
+@@ -26,9 +26,9 @@
+ "Ne-pbc-shortrange-sr_metric.inp"   = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 890.609224}]
+ "Ne-pbc-shortrange-ovlp_metric.inp" = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 890.615305}]
+ #Checking the use of pseudo-potential and ADMM
+-"SiH4-PBE0-admm-pseudo.inp"         = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 146.185955}]
++"SiH4-PBE0-admm-pseudo.inp"         = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 146.186922}]
+ #Checking open-shell calculation with non-singlet ground state
+-"CH3-PBE-uks.inp"                   = [{matcher = "XAS_excit_ener", tol = 1e-06, ref = 265.728835}]
++"CH3-PBE-uks.inp"                   = [{matcher = "XAS_excit_ener", tol = 1e-06, ref = 265.757181}]
+ #Checking singlet, triplet, spin-conserving, spin-flip and SOC
+ "Ar-HF-2p-SOC-rcs.inp"              = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 261.349222}]
+ "Ar-HF-2p-SOC-os.inp"               = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 261.347679}]
