@@ -25,7 +25,7 @@ for i,m in enumerate(mol):
         e=1000*np.mean([abs(D[m][k]['E'][q]-R['E'][q]) for q in sel]); b.bar(i+(j-2.5)*w,e,w*.92,color=old if j<3 else new,alpha=SH[j%3]); print(m,k,'%.1f meV'%e,D[m][k]['n'])
 b.set_xticks(range(len(mol)),[name[m] for m in mol],fontsize=7); b.set_yscale('log'); b.set_ylim(1,3000); b.set_yticks([1,10,100,1000],['1','10','100','1000']); b.set_ylabel('Mean absolute error (meV)')
 c=ax[2]                                        # (c) run time on one node, slower of two runs
-T=sorted({f.split('/')[1] for f in glob.glob('timing/*/')}) if glob.glob('timing/*/') else []
+T=sorted({f.split('/')[1] for f in glob.glob('timing/*/after_LARGE_1')})
 for i,m in enumerate(T):
     for j,(k,col,al) in enumerate((('before_LARGE',old,SH[1]),('before_HUGE',old,SH[2]),('after_SMALL',new,SH[0]),('after_LARGE',new,SH[1]))):
         t=max(read(f'timing/{m}/{k}_{q}/run.out')['time'] for q in(1,2)); c.bar(i+(j-1.5)*.21,t,.19,color=col,alpha=al); c.text(i+(j-1.5)*.21,t+.4,k.split('_')[1],rotation=90,ha='center',va='bottom',fontsize=7); print(m,k,t)

@@ -1,0 +1,931 @@
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+#0  0x14b99ae3fadf in ???
+#0  0x1458f5a3fadf in ???
+#0  0x153394e3fadf in ???
+#0  0x14605183fadf in ???
+#0  0x14e7d823fadf in ???
+#0  0x14c80ea3fadf in ???
+#0  0x14deb2e3fadf in ???
+#0  0x14c1ab63fadf in ???
+#0  0x14d58f63fadf in ???
+#0  0x15108543fadf in ???
+#0  0x14cdfdc3fadf in ???
+#0  0x15446963fadf in ???
+#0  0x152dc863fadf in ???
+#0  0x14b62de3fadf in ???
+#0  0x14e6ffe3fadf in ???
+#0  0x14a7c2a3fadf in ???
+#0  0x15062263fadf in ???
+#0  0x14c40c63fadf in ???
+#0  0x14e15263fadf in ???
+#0  0x14584543fadf in ???
+#0  0x14e65d43fadf in ???
+#0  0x14fe5283fadf in ???
+#0  0x147ded83fadf in ???
+#0  0x14e2ef43fadf in ???
+#0  0x1483a543fadf in ???
+#0  0x154b9883fadf in ???
+#0  0x14da9c23fadf in ???
+#0  0x147ab063fadf in ???
+#0  0x14a7d983fadf in ???
+#0  0x15173343fadf in ???
+#0  0x1490f943fadf in ???
+#0  0x14de5ee3fadf in ???
+#1  0x14dec39786da in init_norm_cgf_orb
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1093
+#1  0x147ac11c36da in init_norm_cgf_orb
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1093
+#1  0x14b63e8c56da in init_norm_cgf_orb
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1093
+#1  0x14c41d0d56da in init_norm_cgf_orb
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1093
+#1  0x14c81f43a6da in init_norm_cgf_orb
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1093
+#1  0x14e66df8f6da in init_norm_cgf_orb
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1093
+#1  0x14b9ab9f26da in init_norm_cgf_orb
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1093
+#1  0x14fe633996da in init_norm_cgf_orb
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1093
+#1  0x154ba929e6da in init_norm_cgf_orb
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1093
+#1  0x151743e0f6da in init_norm_cgf_orb
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1093
+#1  0x14e1631f36da in init_norm_cgf_orb
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1093
+#1  0x14590654e6da in init_norm_cgf_orb
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1093
+#1  0x151095e9d6da in init_norm_cgf_orb
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1093
+#1  0x149109e1c6da in init_norm_cgf_orb
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1093
+#1  0x14daacc4f6da in init_norm_cgf_orb
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1093
+#1  0x145855e0d6da in init_norm_cgf_orb
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1093
+#1  0x1483b5efa6da in init_norm_cgf_orb
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1093
+#1  0x14de6f9356da in init_norm_cgf_orb
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1093
+#1  0x14ce0e73c6da in init_norm_cgf_orb
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1093
+#1  0x147dfe38d6da in init_norm_cgf_orb
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1093
+#1  0x1533a5a026da in init_norm_cgf_orb
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1093
+#1  0x152dd900a6da in init_norm_cgf_orb
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1093
+#1  0x14e2ffe5d6da in init_norm_cgf_orb
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1093
+#1  0x14d5a00926da in init_norm_cgf_orb
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1093
+#1  0x14a7ea2a36da in init_norm_cgf_orb
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1093
+#1  0x14a7d34a26da in init_norm_cgf_orb
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1093
+#1  0x1506331d86da in init_norm_cgf_orb
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1093
+#1  0x14e7e8d8f6da in init_norm_cgf_orb
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1093
+#1  0x14c1bc0906da in init_norm_cgf_orb
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1093
+#1  0x14e7109f56da in init_norm_cgf_orb
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1093
+#1  0x1460623376da in init_norm_cgf_orb
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1093
+#1  0x15447a0416da in init_norm_cgf_orb
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1093
+#2  0x14dec398cf4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1165
+#3  0x14dec398cf4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#2  0x147ac11d7f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1165
+#3  0x147ac11d7f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#2  0x14b63e8d9f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1165
+#3  0x14b63e8d9f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#2  0x14c41d0e9f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1165
+#3  0x14c41d0e9f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#2  0x14fe633adf4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1165
+#3  0x14fe633adf4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#2  0x14e66dfa3f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1165
+#3  0x14e66dfa3f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#2  0x14b9aba06f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1165
+#3  0x14b9aba06f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#2  0x145906562f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1165
+#3  0x145906562f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#2  0x149109e30f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1165
+#3  0x149109e30f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#2  0x14ce0e750f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1165
+#3  0x14ce0e750f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#2  0x145855e21f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1165
+#3  0x145855e21f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#2  0x14de6f949f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1165
+#3  0x14de6f949f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#2  0x14e2ffe71f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1165
+#3  0x14e2ffe71f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#2  0x14a7d34b6f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1165
+#3  0x14a7d34b6f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#2  0x1506331ecf4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1165
+#3  0x1506331ecf4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#2  0x14a7ea2b7f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1165
+#3  0x14a7ea2b7f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#2  0x14d5a00a6f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1165
+#3  0x14d5a00a6f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#2  0x14606234bf4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1165
+#3  0x14606234bf4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#2  0x14c1bc0a4f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1165
+#3  0x14c1bc0a4f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#2  0x14c81f44ef4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1165
+#3  0x14c81f44ef4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#2  0x154ba92b2f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1165
+#3  0x154ba92b2f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#2  0x151095eb1f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1165
+#3  0x151095eb1f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#2  0x1533a5a16f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1165
+#3  0x1533a5a16f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#2  0x152dd901ef4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1165
+#3  0x152dd901ef4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#2  0x147dfe3a1f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1165
+#3  0x147dfe3a1f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#2  0x14e7e8da3f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1165
+#3  0x14e7e8da3f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#2  0x151743e23f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1165
+#3  0x151743e23f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#2  0x15447a055f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1165
+#3  0x15447a055f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#2  0x14e710a09f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1165
+#3  0x14e710a09f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#2  0x14daacc63f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1165
+#3  0x14daacc63f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#2  0x14e163207f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1165
+#3  0x14e163207f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#2  0x1483b5f0ef4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1165
+#3  0x1483b5f0ef4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#4  0x14dec2b2a3d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#5  0x14dec2b2a3d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#4  0x14b63da773d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#5  0x14b63da773d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#4  0x14e66d1413d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#5  0x14e66d1413d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#4  0x14de6eae73d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#5  0x14de6eae73d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#4  0x14d59f2443d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#5  0x14d59f2443d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#4  0x14e1623a53d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#5  0x14e1623a53d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#4  0x1544791f33d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#5  0x1544791f33d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#4  0x147ac03753d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#5  0x147ac03753d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#4  0x14b9aaba43d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#5  0x14b9aaba43d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#4  0x14c1bb2423d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#5  0x14c1bb2423d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#4  0x151742fc13d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#5  0x151742fc13d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#4  0x14fe6254b3d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#5  0x14fe6254b3d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#4  0x147dfd53f3d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#5  0x147dfd53f3d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#4  0x14e2ff00f3d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#5  0x14e2ff00f3d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#4  0x15063238a3d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#5  0x15063238a3d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#4  0x15109504f3d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#5  0x15109504f3d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#4  0x154ba84503d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#5  0x154ba84503d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#4  0x1483b50ac3d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#5  0x1483b50ac3d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#4  0x14e7e7f413d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#5  0x14e7e7f413d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#4  0x14ce0d8ee3d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#5  0x14ce0d8ee3d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#4  0x14a7d26543d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#5  0x14a7d26543d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#4  0x14c41c2873d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#5  0x14c41c2873d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#4  0x14a7e94553d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#5  0x14a7e94553d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#4  0x1459057003d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#5  0x1459057003d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#4  0x14e70fba73d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#5  0x14e70fba73d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#4  0x14c81e5ec3d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#5  0x14c81e5ec3d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#4  0x149108fce3d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#5  0x149108fce3d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#4  0x14daabe013d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#5  0x14daabe013d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#4  0x145854fbf3d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#5  0x145854fbf3d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#4  0x152dd81bc3d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#5  0x152dd81bc3d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#4  0x1533a4bb43d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#5  0x1533a4bb43d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#4  0x1460614e93d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#5  0x1460614e93d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#6  0x151094f115b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#7  0x151094f1b31b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#6  0x14daabcc35b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#7  0x14daabccd31b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#6  0x14b63d9395b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#7  0x14b63d94331b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#6  0x14e66d0035b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#7  0x14e66d00d31b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#6  0x15063224c5b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#7  0x15063225631b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#6  0x1483b4f6e5b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#7  0x1483b4f7831b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#6  0x14de6e9a95b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#7  0x14de6e9b331b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#6  0x14b9aaa665b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#7  0x14b9aaa7031b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#6  0x14dec29ec5b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#7  0x14dec29f631b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#6  0x14e70fa695b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#7  0x14e70fa7331b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#6  0x14e7e7e035b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#7  0x14e7e7e0d31b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#6  0x14fe6240d5b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#7  0x14fe6241731b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#6  0x14e1622675b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#7  0x14e16227131b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#6  0x14d59f1065b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#7  0x14d59f11031b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#6  0x14c81e4ae5b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#7  0x14c81e4b831b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#6  0x147dfd4015b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#7  0x147dfd40b31b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#6  0x14c1bb1045b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#7  0x14c1bb10e31b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#6  0x14c41c1495b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#7  0x14c41c15331b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#6  0x14ce0d7b05b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#7  0x14ce0d7ba31b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#6  0x152dd807e5b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#7  0x152dd808831b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#6  0x154ba83125b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#7  0x154ba831c31b in __qs_environment_MOD_qs_init
+#6  0x1544790b55b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#7  0x1544790bf31b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#6  0x149108e905b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#7  0x149108e9a31b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#6  0x147ac02375b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#7  0x147ac024131b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#6  0x151742e835b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#7  0x151742e8d31b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#6  0x14e2feed15b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#7  0x14e2feedb31b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#6  0x14a7e93175b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#7  0x14a7e932131b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#6  0x1460613ab5b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#7  0x1460613b531b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#6  0x1533a4a765b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#7  0x1533a4a8031b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#6  0x145854e815b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#7  0x145854e8b31b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#6  0x1459055c25b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#7  0x1459055cc31b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#6  0x14a7d25165b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#7  0x14a7d252031b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#8  0x14b9a9bf27a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#8  0x147dfc58d7a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#8  0x14b63cac57a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#8  0x14e66c18f7a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#8  0x1483b40fa7a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#8  0x1506313d87a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#8  0x14c81d63a7a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#8  0x14585400d7a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#8  0x14de6db357a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#8  0x14a7d16a27a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#8  0x14c41b2d57a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#8  0x152dd720a7a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#8  0x14c1ba2907a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#8  0x14daaae4f7a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#8  0x14e70ebf57a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#8  0x1544782417a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#8  0x14fe615997a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#8  0x14a7e84a37a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#8  0x14e7e6f8f7a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#8  0x15174200f7a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#8  0x154ba749e7a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#8  0x14d59e2927a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#8  0x14e1613f37a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#8  0x15109409d7a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#8  0x147abf3c37a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#8  0x14e2fe05d7a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#8  0x14ce0c93c7a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#8  0x14910801c7a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#8  0x14dec1b787a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#8  0x1533a3c027a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#8  0x14590474e7a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#8  0x1460605377a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#9  0x14b9acc78a11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#10  0x14b9acc7da24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#9  0x14dec4bfea11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#10  0x14dec4c03a24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#9  0x14a7eb529a11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#10  0x14a7eb52ea24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#9  0x15447b2c7a11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#10  0x15447b2cca24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#9  0x1533a6c88a11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#10  0x1533a6c8da24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#9  0x145857093a11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#10  0x145857098a24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#9  0x14e66f215a11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#10  0x14e66f21aa24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#9  0x14ce0f9c2a11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#10  0x14ce0f9c7a24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#9  0x14c1bd316a11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#10  0x14c1bd31ba24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#9  0x151097123a11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#10  0x151097128a24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#9  0x14c41e35ba11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#10  0x14c41e360a24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#9  0x152dda290a11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#10  0x152dda295a24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#9  0x14e7ea015a11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#10  0x14e7ea01aa24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#9  0x14fe6461fa11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#10  0x14fe64624a24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#9  0x14e3010e3a11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#10  0x14e3010e8a24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#9  0x14e711c7ba11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#10  0x14e711c80a24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#11  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#9  0x1459077d4a11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#10  0x1459077d9a24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#11  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#9  0x14d5a1318a11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#10  0x14d5a131da24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#11  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#9  0x151745095a11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#10  0x15174509aa24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#9  0x14e164479a11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#10  0x14e16447ea24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#11  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#11  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#11  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#9  0x14c8206c0a11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#10  0x14c8206c5a24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#11  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#9  0x1460635bda11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#10  0x1460635c2a24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#9  0x147dff613a11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#10  0x147dff618a24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#9  0x14daaded5a11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#10  0x14daadedaa24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#11  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#9  0x147ac2449a11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#10  0x147ac244ea24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#11  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#11  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#9  0x154baa524a11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#10  0x154baa529a24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#11  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#9  0x14910b0a2a11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#10  0x14910b0a7a24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#11  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#9  0x14de70bbba11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#10  0x14de70bc0a24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#11  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#11  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#11  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#11  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#9  0x15063445ea11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#10  0x150634463a24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#11  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#11  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#11  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#11  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#11  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#11  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#11  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#11  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#11  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#11  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#11  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#11  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#11  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#9  0x14b63fb4ba11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#10  0x14b63fb50a24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#11  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#9  0x1483b7180a11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#10  0x1483b7185a24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#11  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#9  0x14a7d4728a11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#10  0x14a7d472da24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#11  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+srun: error: node: tasks 0,2,4-6,8,10-14,16,18,22-23,25: Segmentation fault (core dumped)
+srun: Terminating StepId=35882413.18
+srun: error: node: tasks 1,3,7,9,15,17,19-21,24,26-31: Segmentation fault
