@@ -60,3 +60,4 @@ HUGE better regtest-kp-hfx-ri/diamond_gapw_tc.inp -75.31778519 -75.31780431 -75.
 HUGE better regtest-kp-hfx-ri/hBN_gapw_ovlp.inp -86.21359974 -86.21920345 -86.21921639 | 0.00562 1.29e-05
 HUGE better regtest-kp-hfx-ri/hBN_gapw_tc.inp -77.58814416 -77.54077809 -77.54098666 | -0.0472 0.000209
 HUGE better regtest-kp-hfx-ri/hBN_gapw_mix_cl_tc.inp -81.58088408 -81.61232934 -81.61242611 | 0.0315 9.68e-05
+exact better regtest-mp2-grad-1/H2O_grad_ri-hfx.inp -16.75864451 -16.76059962 -16.76123633 | 0.00259 0.000637

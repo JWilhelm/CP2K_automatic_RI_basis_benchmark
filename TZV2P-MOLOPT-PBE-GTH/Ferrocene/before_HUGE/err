@@ -1,0 +1,304 @@
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+malloc(): invalid size (unsorted)
+
+Program received signal SIGABRT: Process abort signal.
+
+Backtrace for this error:
+malloc(): invalid size (unsorted)
+malloc(): invalid size (unsorted)
+malloc(): invalid size (unsorted)
+
+Program received signal SIGABRT: Process abort signal.
+
+Backtrace for this error:
+
+Program received signal SIGABRT: Process abort signal.
+
+Backtrace for this error:
+malloc(): invalid size (unsorted)
+malloc(): invalid size (unsorted)
+
+Program received signal SIGABRT: Process abort signal.
+
+Backtrace for this error:
+
+Program received signal SIGABRT: Process abort signal.
+
+Backtrace for this error:
+
+Program received signal SIGABRT: Process abort signal.
+
+Backtrace for this error:
+malloc(): invalid size (unsorted)
+
+Program received signal SIGABRT: Process abort signal.
+
+Backtrace for this error:
+#0  0x7fb01c23fadf in ???
+#1  0x7fb01c28d2fc in ???
+#2  0x7fb01c23fa35 in ???
+#3  0x7fb01c229872 in ???
+#4  0x7fb01c22a1b1 in ???
+#5  0x7fb01c2973c6 in ???
+#6  0x7fb01c29a1ab in ???
+#7  0x7fb01c29b1c8 in ???
+#0  0x7effec63fadf in ???
+#1  0x7effec68d2fc in ???
+#2  0x7effec63fa35 in ???
+#3  0x7effec629872 in ???
+#4  0x7effec62a1b1 in ???
+#5  0x7effec6973c6 in ???
+#6  0x7effec69a1ab in ???
+#7  0x7effec69b1c8 in ???
+#0  0x7f70e9a3fadf in ???
+#0  0x7f3c0ca3fadf in ???
+#1  0x7f3c0ca8d2fc in ???
+#2  0x7f3c0ca3fa35 in ???
+#3  0x7f3c0ca29872 in ???
+#4  0x7f3c0ca2a1b1 in ???
+#5  0x7f3c0ca973c6 in ???
+#6  0x7f3c0ca9a1ab in ???
+#7  0x7f3c0ca9b1c8 in ???
+#8  0x7f3c1c34f75b in __offload_api_MOD_offload_timeset
+	at /path/to/benchmark/source/src/offload/offload_api.F:200
+#1  0x7f70fa4906c8 in init_norm_cgf_orb
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1093
+#2  0x7f70fa4a4f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1165
+#3  0x7f70fa4a4f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#4  0x7f70f96423d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#5  0x7f70f96423d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#8  0x7fb02d207bf8 in routine_name2id
+	at /path/to/benchmark/source/src/common/timings.F:493
+#8  0x7efffd72abf8 in routine_name2id
+	at /path/to/benchmark/source/src/common/timings.F:493
+#6  0x7f70f95045b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#7  0x7f70f950e31b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#9  0x7fb02d207e48 in __timings_MOD_timeset_handler
+	at /path/to/benchmark/source/src/common/timings.F:241
+#9  0x7efffd72ae48 in __timings_MOD_timeset_handler
+	at /path/to/benchmark/source/src/common/timings.F:241
+#9  0x7f3c1db84f30 in __timings_MOD_timeset_handler
+	at /path/to/benchmark/source/src/common/timings.F:282
+#8  0x7f70f86907a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#9  0x7f70fb716a11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#10  0x7f70fb71ba24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#11  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#10  0x7f3c1d60d63d in __basis_set_types_MOD_init_cphi_and_sphi
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:819
+#11  0x7f3c1d60ff5f in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1172
+#12  0x7f3c1d60ff5f in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#10  0x7fb02cc927e8 in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#11  0x7fb02cc927e8 in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#10  0x7efffd1b57e8 in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#11  0x7efffd1b57e8 in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#0  0x7f649843fadf in ???
+#1  0x7f649848d2fc in ???
+#2  0x7f649843fa35 in ???
+#3  0x7f6498429872 in ???
+#4  0x7f649842a1b1 in ???
+#5  0x7f64984973c6 in ???
+#6  0x7f649849a1ab in ???
+#7  0x7f649849b1c8 in ???
+#8  0x7f64a9443bf8 in routine_name2id
+	at /path/to/benchmark/source/src/common/timings.F:493
+#9  0x7f64a9443e48 in __timings_MOD_timeset_handler
+	at /path/to/benchmark/source/src/common/timings.F:241
+#13  0x7f3c1c7ad3d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#14  0x7f3c1c7ad3d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#0  0x7fda8a83fadf in ???
+#1  0x7fda8a88d2fc in ???
+#2  0x7fda8a83fa35 in ???
+#3  0x7fda8a829872 in ???
+#4  0x7fda8a82a1b1 in ???
+#5  0x7fda8a8973c6 in ???
+#6  0x7fda8a89a1ab in ???
+#7  0x7fda8a89b1c8 in ???
+#8  0x7fda9b801bf8 in routine_name2id
+	at /path/to/benchmark/source/src/common/timings.F:493
+#9  0x7fda9b801e48 in __timings_MOD_timeset_handler
+	at /path/to/benchmark/source/src/common/timings.F:241
+#15  0x7f3c1c66f5b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#16  0x7f3c1c67931b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#12  0x7fb02be303d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#13  0x7fb02be303d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#12  0x7efffc3533d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#13  0x7efffc3533d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#17  0x7f3c1b7fb7a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#18  0x7f3c1e881a11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#19  0x7f3c1e886a24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#20  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#21  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#14  0x7efffc2155b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#15  0x7efffc21f31b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#14  0x7fb02bcf25b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#15  0x7fb02bcfc31b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#16  0x7efffb3a17a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#16  0x7fb02ae7e7a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#17  0x7efffe427a11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#18  0x7efffe42ca24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#17  0x7fb02df04a11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#18  0x7fb02df09a24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#19  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#20  0x4022ee in main
+#19  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#20  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#0  0x7f270b23fadf in ???
+#1  0x7f270b28d2fc in ???
+#2  0x7f270b23fa35 in ???
+#3  0x7f270b229872 in ???
+#4  0x7f270b22a1b1 in ???
+#5  0x7f270b2973c6 in ???
+#6  0x7f270b29a1ab in ???
+#7  0x7f270b29b1c8 in ???
+#10  0x7f64a8ece7e8 in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#11  0x7f64a8ece7e8 in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#8  0x7f271c23abf8 in routine_name2id
+	at /path/to/benchmark/source/src/common/timings.F:493
+#9  0x7f271c23ae48 in __timings_MOD_timeset_handler
+	at /path/to/benchmark/source/src/common/timings.F:241
+#10  0x7fda9b28c7e8 in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#11  0x7fda9b28c7e8 in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#0  0x7f1c42c3fadf in ???
+#1  0x7f1c42c8d2fc in ???
+#2  0x7f1c42c3fa35 in ???
+#3  0x7f1c42c29872 in ???
+#4  0x7f1c42c2a1b1 in ???
+#5  0x7f1c42c973c6 in ???
+#6  0x7f1c42c9a1ab in ???
+#7  0x7f1c42c9b1c8 in ???
+#8  0x7f1c53d3fbf8 in routine_name2id
+	at /path/to/benchmark/source/src/common/timings.F:493
+#9  0x7f1c53d3fe48 in __timings_MOD_timeset_handler
+	at /path/to/benchmark/source/src/common/timings.F:241
+#12  0x7f64a806c3d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#13  0x7f64a806c3d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#12  0x7fda9a42a3d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#13  0x7fda9a42a3d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#14  0x7f64a7f2e5b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#15  0x7f64a7f3831b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#16  0x7f64a70ba7a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#14  0x7fda9a2ec5b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#15  0x7fda9a2f631b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#17  0x7f64aa140a11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#18  0x7f64aa145a24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#19  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#20  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#10  0x7f1c52968296 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1362
+#11  0x7f1c52968296 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#16  0x7fda994787a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#17  0x7fda9c4fea11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#18  0x7fda9c503a24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#10  0x7f271bcc57e8 in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#11  0x7f271bcc57e8 in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#19  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#20  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#12  0x7f1c5282a5b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#13  0x7f1c5283431b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#14  0x7f1c519b67a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#15  0x7f1c54a3ca11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#16  0x7f1c54a41a24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#17  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#18  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#12  0x7f271ae633d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#13  0x7f271ae633d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#14  0x7f271ad255b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#15  0x7f271ad2f31b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#16  0x7f2719eb17a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#17  0x7f271cf37a11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#18  0x7f271cf3ca24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#19  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#20  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+--------------------------------------------------------------------------
+prterun noticed that process rank 7 with PID 4159803 on node node exited on
+signal 6 (Aborted).
+--------------------------------------------------------------------------

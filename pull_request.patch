@@ -1,8 +1,56 @@
+diff --git a/src/aobasis/aux_basis_set.F b/src/aobasis/aux_basis_set.F
+index 8d1088a..04d1036 100644
+--- a/src/aobasis/aux_basis_set.F
++++ b/src/aobasis/aux_basis_set.F
+@@ -16,6 +16,7 @@ MODULE aux_basis_set
+    USE kinds,                           ONLY: default_string_length,&
+                                               dp
+    USE orbital_pointers,                ONLY: indco,&
++                                              init_orbital_pointers,&
+                                               nco,&
+                                               ncoset,&
+                                               nso
+@@ -66,6 +67,8 @@ CONTAINS
+       REAL(KIND=dp), ALLOCATABLE, DIMENSION(:, :)        :: so
+ 
+       CPASSERT(.NOT. ASSOCIATED(aux_basis))
++      ! the functions of aux_basis can have a larger l than all orbital basis functions
++      CALL init_orbital_pointers(MAXVAL(lmax(1:nsets)))
+       ALLOCATE (aux_basis)
+       !
+       aux_basis%name = bsname
 diff --git a/src/auto_basis.F b/src/auto_basis.F
-index 852e3c3..43b2204 100644
+index 852e3c3..ab0d3bc 100644
 --- a/src/auto_basis.F
 +++ b/src/auto_basis.F
-@@ -509,15 +509,17 @@ CONTAINS
+@@ -26,7 +26,6 @@ MODULE auto_basis
+                                               gamma1,&
+                                               pi,&
+                                               rootpi
+-   USE orbital_pointers,                ONLY: init_orbital_pointers
+    USE periodic_table,                  ONLY: get_ptable_info
+    USE qs_kind_types,                   ONLY: get_qs_kind,&
+                                               qs_kind_type
+@@ -73,7 +72,7 @@ CONTAINS
+       INTEGER                                            :: i, j, jj, l, laux, linc, lmax, lval, lx, &
+                                                             nsets, nx, z
+       INTEGER, DIMENSION(0:18)                           :: nval
+-      INTEGER, DIMENSION(0:9, 1:20)                      :: nl
++      INTEGER, DIMENSION(0:18, 1:20)                     :: nl
+       INTEGER, DIMENSION(1:3)                            :: ls1, ls2, npgf
+       INTEGER, DIMENSION(:), POINTER                     :: econf
+       REAL(KIND=dp)                                      :: xv, zval
+@@ -111,9 +110,6 @@ CONTAINS
+                           "you should state BASIS_SET RI_AUX NONE explicitly in the input.")
+          END IF
+          CALL get_basis_keyfigures(orb_basis_set, lmax, zmin, zmax, zeff)
+-         !Note: RI basis coud require lmax up to 2*orb_lmax. This ensures that all orbital pointers
+-         !      are properly initialized before building the basis
+-         CALL init_orbital_pointers(2*lmax)
+          CALL get_basis_products(lmax, zmin, zmax, zeff, pmin, pmax, peff)
+          CALL get_qs_kind(qs_kind, zeff=zval, elec_conf=econf, element_symbol=element_symbol)
+          IF (.NOT. ASSOCIATED(econf)) THEN
+@@ -509,15 +505,17 @@ CONTAINS
        INTEGER, INTENT(OUT)                               :: lmax
        REAL(KIND=dp), DIMENSION(0:9), INTENT(OUT)         :: zmin, zmax, zeff
  
@@ -23,7 +71,7 @@ index 852e3c3..43b2204 100644
                               nset=nset, &
                               nshell=nshell, &
                               npgf=npgf, &
-@@ -547,13 +549,17 @@ CONTAINS
+@@ -547,13 +545,17 @@ CONTAINS
           DO ishell = 1, nshell(iset)
              l = lshell(ishell, iset)
              kval = fac(l + 1)**2*2._dp**(2*l + 1)/fac(2*l + 2)
@@ -43,6 +91,24 @@ index 852e3c3..43b2204 100644
                    rint = 0.5_dp*fac(l + 1)/zeta**(l + 2)
                    rexp = rexp + gcca*gccb*rint
                    rint = rootpi*0.5_dp**(l + 2)*dfac(2*l + 1)/zeta**(l + 1.5_dp)
+diff --git a/src/mp2_ri_2c.F b/src/mp2_ri_2c.F
+index 3d3de0d..2f283c1 100644
+--- a/src/mp2_ri_2c.F
++++ b/src/mp2_ri_2c.F
+@@ -1320,7 +1320,12 @@ CONTAINS
+ 
+       ! do cholesky decomposition
+       CALL cp_fm_cholesky_decompose(matrix=fm_matrix_L, n=dimen_RI, info_out=info_chol)
+-      CPASSERT(info_chol == 0)
++      IF (info_chol /= 0) THEN
++         CALL cp_abort(__LOCATION__, &
++                       "The Cholesky decomposition of an RI matrix failed, probably because the functions of "// &
++                       "the RI_AUX basis set are nearly linearly dependent. Use a smaller RI_AUX basis set "// &
++                       "(for automatic basis sets: AUTO_BASIS RI_AUX SMALL).")
++      END IF
+ 
+       IF (.NOT. do_inversion) THEN
+          ! clean the lower part of the L^{-1} matrix (just to not have surprises afterwards)
 diff --git a/tests/QS/regtest-acc-3/TEST_FILES.toml b/tests/QS/regtest-acc-3/TEST_FILES.toml
 index af72635..b81e4c3 100644
 --- a/tests/QS/regtest-acc-3/TEST_FILES.toml
@@ -82,10 +148,10 @@ index f5f0580..bb20dc8 100644
  #EOF
 diff --git a/tests/QS/regtest-gw/G0W0_CuH_PBE_auto_RI_AUX.inp b/tests/QS/regtest-gw/G0W0_CuH_PBE_auto_RI_AUX.inp
 new file mode 100644
-index 0000000..00a0aad
+index 0000000..06c25e2
 --- /dev/null
 +++ b/tests/QS/regtest-gw/G0W0_CuH_PBE_auto_RI_AUX.inp
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,61 @@
 +&GLOBAL
 +  PROJECT G0W0_CuH_PBE_auto_RI_AUX
 +  RUN_TYPE ENERGY
@@ -94,8 +160,9 @@ index 0000000..00a0aad
 +&FORCE_EVAL
 +  METHOD Quickstep
 +  &DFT
-+    # The RI basis of Cu needs compact g functions for the products of two 3d orbitals
-+    AUTO_BASIS RI_AUX SMALL
++    # The orbital basis set of Cu goes up to l = 3, HUGE generates RI functions up to l = 7. The products of
++    # two 3d orbitals need compact g functions in the RI basis set
++    AUTO_BASIS RI_AUX HUGE
 +    BASIS_SET_FILE_NAME BASIS_MOLOPT
 +    POTENTIAL_FILE_NAME GTH_POTENTIALS
 +    &MGRID
@@ -147,14 +214,14 @@ index 0000000..00a0aad
 +  &END SUBSYS
 +&END FORCE_EVAL
 diff --git a/tests/QS/regtest-gw/TEST_FILES.toml b/tests/QS/regtest-gw/TEST_FILES.toml
-index 249ffe0..a683613 100644
+index 249ffe0..050cca7 100644
 --- a/tests/QS/regtest-gw/TEST_FILES.toml
 +++ b/tests/QS/regtest-gw/TEST_FILES.toml
 @@ -17,4 +17,5 @@
  "static_COHSEX_H2O_PBE_HFX_window.inp"       = [{matcher = "E_static_COHSEX_gap_DG", tol = 1e-04, ref = 18.021}]
  "BSE_static_COHSEX_H2O_PBE_diagonal_TDA.inp" = [{matcher = "BSE_1st_excit_ener_TDA", tol = 2e-05, ref = 9.9944}]
  "BSE_static_COHSEX_H2O_PBE_qp_update.inp"    = [{matcher = "BSE_1st_excit_ener", tol = 2e-05, ref = 9.8616}]
-+"G0W0_CuH_PBE_auto_RI_AUX.inp"               = [{matcher = "E_G0W0_gap", tol = 1e-04, ref = 3.9929}]
++"G0W0_CuH_PBE_auto_RI_AUX.inp"               = [{matcher = "E_G0W0_gap", tol = 1e-04, ref = 3.9895}]
  #EOF
 diff --git a/tests/QS/regtest-gw2x/TEST_FILES.toml b/tests/QS/regtest-gw2x/TEST_FILES.toml
 index ae13d44..057a5e0 100644
@@ -364,6 +431,18 @@ index 5750811..17879e0 100644
 -"H2O_lri_ppl.inp"            = [{matcher = "M072", tol = 2e-06, ref = 9.61688740E-04}]
 +"H2O_lri_ppl.inp"            = [{matcher = "M072", tol = 2e-06, ref = 0.000955597158}]
  #EOF
+diff --git a/tests/QS/regtest-mp2-grad-1/TEST_FILES.toml b/tests/QS/regtest-mp2-grad-1/TEST_FILES.toml
+index ccbeb52..ea223fd 100644
+--- a/tests/QS/regtest-mp2-grad-1/TEST_FILES.toml
++++ b/tests/QS/regtest-mp2-grad-1/TEST_FILES.toml
+@@ -5,6 +5,6 @@
+ "HF_dipole.inp"                 = [{matcher = "M011", tol = 7e-08, ref = -24.660454660161033}]
+ "H2_H2_no_freeHFX.inp"          = [{matcher = "M011", tol = 4e-13, ref = -2.309031541650265}]
+ "H2_MP2_debug.inp"              = [{matcher = "M011", tol = 2e-10, ref = -1.146341052955259}]
+-"H2O_grad_ri-hfx.inp"           = [{matcher = "M011", tol = 1.4e-8, ref = -16.75864451216785}]
++"H2O_grad_ri-hfx.inp"           = [{matcher = "M011", tol = 1.4e-8, ref = -16.760599624675}]
+ "H2O_grad_blksize.inp"          = [{matcher = "M011", tol = 1.4e-7, ref = -16.985937098123586}]
+ #EOF
 diff --git a/tests/QS/regtest-ri-mp2/TEST_FILES.toml b/tests/QS/regtest-ri-mp2/TEST_FILES.toml
 index e1f4fc6..20e8402 100644
 --- a/tests/QS/regtest-ri-mp2/TEST_FILES.toml
@@ -377,10 +456,10 @@ index e1f4fc6..20e8402 100644
  "RI_MP2_H2O_svd.inp"          = [{matcher = "M011", tol = 6e-10, ref = -17.049291733354963}]
  #EOF
 diff --git a/tests/QS/regtest-rixs/TEST_FILES.toml b/tests/QS/regtest-rixs/TEST_FILES.toml
-index 018af10..df7621f 100644
+index 018af10..511ec4d 100644
 --- a/tests/QS/regtest-rixs/TEST_FILES.toml
 +++ b/tests/QS/regtest-rixs/TEST_FILES.toml
-@@ -1,18 +1,18 @@
+@@ -1,30 +1,30 @@
  #Testing the RIXS method and the keyword combinations it involves
  "CO-PBE0.inp" = [
 -  {matcher = "XAS_excit_ener", tol = 1e-07, ref = 519.422017},
@@ -401,8 +480,10 @@ index 018af10..df7621f 100644
 +  {matcher = "XAS_excit_ener", tol = 1e-07, ref = 265.697443},
    {matcher = "TDDFPT_Check_Energy", tol = 5.0E-06, ref = 0.53118944},
    {matcher = "TDDFPT_Check_Osc_Strength", tol = 1.0E-06, ref = 0.024402234},
-   {matcher = "RIXS_absorption_dipole_squared", file = "CH3-PBE-roks.rixs", tol = 1.0E-04, ref = 0.0045057},
-@@ -20,7 +20,7 @@
+-  {matcher = "RIXS_absorption_dipole_squared", file = "CH3-PBE-roks.rixs", tol = 1.0E-04, ref = 0.0045057},
+-  {matcher = "RIXS_emission_dipole_squared", file = "CH3-PBE-roks.rixs", tol = 1.0E-04, ref = 0.00020821}
++  {matcher = "RIXS_absorption_dipole_squared", file = "CH3-PBE-roks.rixs", tol = 1.0E-04, ref = 0.0044753},
++  {matcher = "RIXS_emission_dipole_squared", file = "CH3-PBE-roks.rixs", tol = 1.0E-04, ref = 0.00020818}
  ]
  
  "CH3-PBE-uks.inp" = [
@@ -410,7 +491,13 @@ index 018af10..df7621f 100644
 +  {matcher = "XAS_excit_ener", tol = 1e-07, ref = 265.775404},
    {matcher = "TDDFPT_Check_Energy", tol = 5.0E-06, ref = 0.57948051},
    {matcher = "TDDFPT_Check_Osc_Strength", tol = 1.0E-06, ref = 0.034065264},
-   {matcher = "RIXS_absorption_dipole_squared", file = "CH3-PBE-uks.rixs", tol = 1.0E-04, ref = 0.0044612},
+-  {matcher = "RIXS_absorption_dipole_squared", file = "CH3-PBE-uks.rixs", tol = 1.0E-04, ref = 0.0044612},
+-  {matcher = "RIXS_emission_dipole_squared", file = "CH3-PBE-uks.rixs", tol = 1.0E-04, ref = 0.00087757}
++  {matcher = "RIXS_absorption_dipole_squared", file = "CH3-PBE-uks.rixs", tol = 1.0E-04, ref = 0.0044317},
++  {matcher = "RIXS_emission_dipole_squared", file = "CH3-PBE-uks.rixs", tol = 1.0E-04, ref = 0.00087736}
+ ]
+ 
+ "H2O-PBE0.inp" = [
 @@ -40,13 +40,13 @@
  ]
  

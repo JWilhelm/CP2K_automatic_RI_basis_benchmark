@@ -15,7 +15,10 @@ def read(f):
         time=float(re.findall(r'^ CP2K +1 .* (\S+)$',t,re.M)[-1]),mem=float((re.findall(r'Estimated peak process memory \[MiB\]\s+(\d+)',t) or [0])[-1]))
 if __name__=='__main__':
     for m in ['TiCl4','Ferrocene','NiCO4','Cu_acac_2','ZnMe2','GaMe3']:
-        d={k:read(f'{m}/{k}/run.out') or read(f'node/{m}/{k}/run.out') for k in K}; r=d['def2']
+        d={}
+        for k in K:
+            p=f"{m}/{k}/run.out"; d[k]=read('node/'+p) or read(p)
+        r=d['def2']
         if not r: print(m,'no reference yet'); continue
         print('\n#',m); print('state      E_SCF'+''.join(f'{k:>14}' for k in K))
         for i,s in enumerate(r['states']):

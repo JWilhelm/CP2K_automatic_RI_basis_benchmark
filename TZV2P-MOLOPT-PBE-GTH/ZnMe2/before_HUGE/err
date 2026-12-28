@@ -1,0 +1,138 @@
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+
+Program received signal SIGSEGV: Segmentation fault - invalid memory reference.
+
+Backtrace for this error:
+#0  0x7f217483fadf in ???
+#0  0x7f2f9f63fadf in ???
+#0  0x7f16a603fadf in ???
+#0  0x7f6c1483fadf in ???
+#1  0x7f2fb00fe6c8 in init_norm_cgf_orb
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1093
+#2  0x7f2fb0112f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1165
+#3  0x7f2fb0112f4c in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#4  0x7f2faf2b03d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#5  0x7f2faf2b03d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#1  0x7f6c25791809 in __routine_map_MOD_routine_map_get
+	at /path/to/benchmark/source/src/common/routine_map.F:18
+#1  0x7f16b6fa3809 in __routine_map_MOD_routine_map_get
+	at /path/to/benchmark/source/src/common/routine_map.F:18
+#1  0x7f2185759809 in __routine_map_MOD_routine_map_get
+	at /path/to/benchmark/source/src/common/routine_map.F:18
+#6  0x7f2faf1725b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#7  0x7f2faf17c31b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#8  0x7f2fae2fe7a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#9  0x7f2fb1384a11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#10  0x7f2fb1389a24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#11  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#12  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#2  0x7f218580eb7e in routine_name2id
+	at /path/to/benchmark/source/src/common/timings.F:479
+#3  0x7f218580ee48 in __timings_MOD_timeset_handler
+	at /path/to/benchmark/source/src/common/timings.F:241
+#2  0x7f16b7058b7e in routine_name2id
+	at /path/to/benchmark/source/src/common/timings.F:479
+#3  0x7f16b7058e48 in __timings_MOD_timeset_handler
+	at /path/to/benchmark/source/src/common/timings.F:241
+#2  0x7f6c25846b7e in routine_name2id
+	at /path/to/benchmark/source/src/common/timings.F:479
+#3  0x7f6c25846e48 in __timings_MOD_timeset_handler
+	at /path/to/benchmark/source/src/common/timings.F:241
+#4  0x7f6c252cf63d in __basis_set_types_MOD_init_cphi_and_sphi
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:819
+#5  0x7f6c252d1f5f in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1172
+#6  0x7f6c252d1f5f in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#4  0x7f16b6ae163d in __basis_set_types_MOD_init_cphi_and_sphi
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:819
+#5  0x7f16b6ae3f5f in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1172
+#6  0x7f16b6ae3f5f in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#4  0x7f218529763d in __basis_set_types_MOD_init_cphi_and_sphi
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:819
+#5  0x7f2185299f5f in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1172
+#6  0x7f2185299f5f in __basis_set_types_MOD_init_orb_basis_set
+	at /path/to/benchmark/source/src/aobasis/basis_set_types.F:1139
+#7  0x7f6c2446f3d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#8  0x7f6c2446f3d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#7  0x7f16b5c813d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#8  0x7f16b5c813d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#7  0x7f21844373d0 in init_qs_kind
+	at /path/to/benchmark/source/src/qs_kind_types.F:1391
+#8  0x7f21844373d0 in __qs_kind_types_MOD_init_qs_kind_set
+	at /path/to/benchmark/source/src/qs_kind_types.F:1422
+#9  0x7f6c243315b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#10  0x7f6c2433b31b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#9  0x7f16b5b435b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#10  0x7f16b5b4d31b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#9  0x7f21842f95b8 in qs_init_subsys
+	at /path/to/benchmark/source/src/qs_environment.F:1724
+#10  0x7f218430331b in __qs_environment_MOD_qs_init
+	at /path/to/benchmark/source/src/qs_environment.F:652
+#11  0x7f6c234bd7a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#11  0x7f16b4ccf7a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#11  0x7f21834857a2 in __f77_interface_MOD_create_force_env
+	at /path/to/benchmark/source/src/f77_interface.F:864
+#12  0x7f6c26543a11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#13  0x7f6c26548a24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#12  0x7f16b7d55a11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#13  0x7f16b7d5aa24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#12  0x7f218650ba11 in cp2k_run
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:283
+#13  0x7f2186510a24 in __cp2k_runs_MOD_run_input
+	at /path/to/benchmark/source/src/start/cp2k_runs.F:969
+#14  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#15  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#14  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#15  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+#14  0x4041c4 in cp2k
+	at /path/to/benchmark/source/src/start/cp2k.F:408
+#15  0x4022ee in main
+	at /path/to/benchmark/source/src/start/cp2k.F:44
+--------------------------------------------------------------------------
+prterun noticed that process rank 0 with PID 4150227 on node node exited on
+signal 11 (Segmentation fault).
+--------------------------------------------------------------------------

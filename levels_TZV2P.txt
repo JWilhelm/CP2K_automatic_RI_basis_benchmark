@@ -1,0 +1,7 @@
+Mean / largest absolute error (meV) compared with def2-QZVPP-RI and number N of RI functions
+TiCl4 def2 N 977 | before_SMALL 55.9/151 N387 | before_LARGE 53.6/145 N444 | after_SMALL 1.0/2 N590 | after_LARGE 0.7/2 N704 | after_HUGE 0.6/2 N823
+GaMe3 def2 N 1225 | before_SMALL 137.0/482 N524 | before_LARGE 129.7/474 N570 | after_SMALL 9.9/29 N866 | after_LARGE 8.8/26 N958 | after_HUGE 6.3/19 N1111
+ZnMe2 def2 N 934 | before_SMALL 34.7/64 N423 | before_LARGE 30.4/53 N458 | after_SMALL 8.1/21 N665 | after_LARGE 7.1/18 N735 | after_HUGE 5.4/14 N842
+NiCO4 def2 N 1444 | before_SMALL 212.2/885 N758 | before_LARGE 207.5/871 N903 | after_SMALL 0.7/4 N1195 | after_LARGE 0.6/3 N1397 | after_HUGE 0.6/3 N1568
+Ferrocene def2 N 2279 | before_SMALL 192.9/871 N1129 | before_LARGE 149.9/822 N1252 | after_SMALL 15.1/55 N1677 | after_LARGE 14.7/54 N1910 | after_HUGE 14.3/53 N2165
+Cu_acac_2 def2 N 3074 | 
