@@ -2,9 +2,9 @@
 
 G₀W₀<span>@</span>PBE energies of molecules with a d element, with the automatic RI basis set (`AUTO_BASIS RI_AUX SMALL`, `LARGE`, `HUGE`) of the current CP2K master (commit ba79e2b) and with the pull request (`pull_request.patch`), and with reference RI basis sets.
 
-![Figure](deviation_and_run_time.png)
+![Figure](error_and_run_time_against_RI_size.png)
 
-(a) Absolute difference to the same calculation with the RI basis set def2-QZVPP-RI, averaged over all calculated levels above −30 eV (PBE energy): all valence and semicore levels and the five lowest empty levels. (b) Run time of the whole G₀W₀ calculation on one node (128 cores, 32 MPI ranks, 4 threads).
+Horizontal axis: number of RI functions divided by the number of orbital basis functions; the points of each line are `SMALL`, `LARGE` and `HUGE` from left to right. All calculations use GTH pseudopotentials. (a) Absolute difference to the same calculation with the RI basis set def2-QZVPP-RI, averaged over all calculated levels above −30 eV (PBE energy): all valence and semicore levels and the five lowest empty levels. (b) Run time of the whole G₀W₀ calculation on one node (128 cores, 32 MPI ranks, 4 threads).
 
 ## Test set
 
@@ -12,7 +12,7 @@ Six molecules, chosen before the runs: Ga(CH₃)₃, TiCl₄, Zn(CH₃)₂, Ni(C
 
 ## Nearly linearly dependent RI functions
 
-With larger radii in the automatic RI basis set alone (folders `after_*`), three of the 18 calculations stop: `HUGE` for ferrocene, `LARGE` and `HUGE` for Cu(acac)₂, and also `LARGE` for anthracene. The orbital basis set contains diffuse functions, the RI functions of neighboring atoms become nearly linearly dependent, and the Cholesky decomposition of the Coulomb matrix *V*_PQ fails. The pull request therefore multiplies the diagonal of *V*_PQ by 1 + 10⁻⁹. **With this factor all 18 calculations and anthracene finish** (`regularization/factor_1e-9`); these are the blue bars of the figure.
+With larger radii in the automatic RI basis set alone (folders `after_*`), three of the 18 calculations stop: `HUGE` for ferrocene, `LARGE` and `HUGE` for Cu(acac)₂, and also `LARGE` for anthracene. The orbital basis set contains diffuse functions, the RI functions of neighboring atoms become nearly linearly dependent, and the Cholesky decomposition of the Coulomb matrix *V*_PQ fails. The pull request therefore multiplies the diagonal of *V*_PQ by 1 + 10⁻⁹. **With this factor all 18 calculations and anthracene finish** (`regularization/factor_1e-9`); these are the blue points of the figure.
 
 - `regularization/levels_difference.txt`: mean and largest difference of the levels to def2-QZVPP-RI and to the same calculation without the factor (`plain`).
 - `regularization/lowest_eigenvalues.txt`: lowest eigenvalue of *V*_PQ, scaled to a diagonal of 1, for 1, 2 and 4 stacked molecules, and whether the Cholesky decomposition works with several factors (integrals from PySCF, script `stack.py`). 10⁻¹⁰ is just enough for 19232 functions, therefore 10⁻⁹.
