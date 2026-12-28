@@ -20,7 +20,7 @@ index 8d1088a..04d1036 100644
        !
        aux_basis%name = bsname
 diff --git a/src/auto_basis.F b/src/auto_basis.F
-index 852e3c3..ab0d3bc 100644
+index 852e3c3..2b27b25 100644
 --- a/src/auto_basis.F
 +++ b/src/auto_basis.F
 @@ -26,7 +26,6 @@ MODULE auto_basis
@@ -40,7 +40,21 @@ index 852e3c3..ab0d3bc 100644
        INTEGER, DIMENSION(1:3)                            :: ls1, ls2, npgf
        INTEGER, DIMENSION(:), POINTER                     :: econf
        REAL(KIND=dp)                                      :: xv, zval
-@@ -111,9 +110,6 @@ CONTAINS
+@@ -86,9 +85,11 @@ CONTAINS
+       !
+       CALL cite_reference(Stoychev2016)
+       !
+-      bv(0:18) = [1.8_dp, 2.0_dp, 2.2_dp, 2.2_dp, 2.3_dp, 3.0_dp, 3.0_dp, 3.0_dp, 3.0_dp, 3.0_dp, 3.0_dp, &
++      ! Table I of Stoychev2016: ratio bv(l) of neighboring exponents and factor fv(l) for the largest exponent.
++      ! The factor 7.0 for l = 1 is missing in the publication.
++      bv(0:18) = [1.8_dp, 2.0_dp, 2.2_dp, 2.2_dp, 2.2_dp, 2.3_dp, 3.0_dp, 3.0_dp, 3.0_dp, 3.0_dp, 3.0_dp, &
+                   3.0_dp, 3.0_dp, 3.0_dp, 3.0_dp, 3.0_dp, 3.0_dp, 3.0_dp, 3.0_dp]
+-      fv(0:18) = [20.0_dp, 4.0_dp, 4.0_dp, 3.5_dp, 2.5_dp, 2.0_dp, 2.0_dp, 2.0_dp, 2.0_dp, 2.0_dp, 2.0_dp, &
++      fv(0:18) = [20.0_dp, 7.0_dp, 4.0_dp, 4.0_dp, 3.5_dp, 2.5_dp, 2.0_dp, 2.0_dp, 2.0_dp, 2.0_dp, 2.0_dp, &
+                   2.0_dp, 2.0_dp, 2.0_dp, 2.0_dp, 2.0_dp, 2.0_dp, 2.0_dp, 2.0_dp]
+       !
+       CPASSERT(.NOT. ASSOCIATED(ri_aux_basis_set))
+@@ -111,9 +112,6 @@ CONTAINS
                            "you should state BASIS_SET RI_AUX NONE explicitly in the input.")
           END IF
           CALL get_basis_keyfigures(orb_basis_set, lmax, zmin, zmax, zeff)
@@ -50,7 +64,52 @@ index 852e3c3..ab0d3bc 100644
           CALL get_basis_products(lmax, zmin, zmax, zeff, pmin, pmax, peff)
           CALL get_qs_kind(qs_kind, zeff=zval, elec_conf=econf, element_symbol=element_symbol)
           IF (.NOT. ASSOCIATED(econf)) THEN
-@@ -509,15 +505,17 @@ CONTAINS
+@@ -165,8 +163,7 @@ CONTAINS
+                pend(l) = peff(l)
+                bval(l) = bv(l)
+             END IF
+-            xv = LOG(pend(l)/pmin(l))/LOG(bval(l)) + 1.e-10_dp
+-            nval(l) = MAX(CEILING(xv), 0)
++            nval(l) = number_of_exponents(pmin(l), pend(l), bval(l))
+          END DO
+          ! first set include valence only
+          nsets = 1
+@@ -208,8 +205,7 @@ CONTAINS
+                amin(i) = MIN(amin(i), pmin(j))
+                bmin(i) = MIN(bmin(i), bval(j))
+             END DO
+-            xv = LOG(amax(i)/amin(i))/LOG(bmin(i)) + 1.e-10_dp
+-            npgf(i) = MAX(CEILING(xv), 0)
++            npgf(i) = number_of_exponents(amin(i), amax(i), bmin(i))
+          END DO
+          ! sets above lmax_ri_aux are left out (ls1 is ascending), the exponents of the other sets stay the same
+          IF (PRESENT(lmax_ri_aux)) THEN
+@@ -242,6 +238,24 @@ CONTAINS
+       END IF
+ 
+    END SUBROUTINE create_ri_aux_basis_set
++
++! **************************************************************************************************
++!> \brief Number of exponents smallest*ratio**(j-1), j = 1, 2, ..., until the last one reaches largest
++!> \param smallest first exponent
++!> \param largest exponent that the last one has to reach
++!> \param ratio ratio of neighboring exponents, larger than one
++!> \return ...
++! **************************************************************************************************
++   PURE FUNCTION number_of_exponents(smallest, largest, ratio)
++      REAL(KIND=dp), INTENT(IN)                          :: smallest, largest, ratio
++      INTEGER                                            :: number_of_exponents
++
++      REAL(KIND=dp), PARAMETER :: rounding_tolerance = 1.0E-10_dp
++
++      ! without the tolerance, rounding errors could add an exponent if largest/smallest is a power of ratio
++      number_of_exponents = 1 + MAX(CEILING(LOG(largest/smallest)/LOG(ratio) - rounding_tolerance), 0)
++
++   END FUNCTION number_of_exponents
+ ! **************************************************************************************************
+ !> \brief Create a LRI_AUX basis set using some heuristics
+ !> \param lri_aux_basis_set ...
+@@ -509,15 +523,17 @@ CONTAINS
        INTEGER, INTENT(OUT)                               :: lmax
        REAL(KIND=dp), DIMENSION(0:9), INTENT(OUT)         :: zmin, zmax, zeff
  
@@ -71,7 +130,7 @@ index 852e3c3..ab0d3bc 100644
                               nset=nset, &
                               nshell=nshell, &
                               npgf=npgf, &
-@@ -547,13 +545,17 @@ CONTAINS
+@@ -547,13 +563,17 @@ CONTAINS
           DO ishell = 1, nshell(iset)
              l = lshell(ishell, iset)
              kval = fac(l + 1)**2*2._dp**(2*l + 1)/fac(2*l + 2)
@@ -167,7 +226,7 @@ index 3d3de0d..d52227f 100644
        IF (.NOT. do_inversion) THEN
           ! clean the lower part of the L^{-1} matrix (just to not have surprises afterwards)
 diff --git a/tests/QS/regtest-acc-3/TEST_FILES.toml b/tests/QS/regtest-acc-3/TEST_FILES.toml
-index af72635..b81e4c3 100644
+index af72635..457ff23 100644
 --- a/tests/QS/regtest-acc-3/TEST_FILES.toml
 +++ b/tests/QS/regtest-acc-3/TEST_FILES.toml
 @@ -52,7 +52,7 @@
@@ -175,12 +234,12 @@ index af72635..b81e4c3 100644
    {matcher = "TDDFPT_Check_Osc_Strength", tol = 1.0E-06, ref = 0.0000000E+00}
  ]
 -"CH3-PBE-uks-xastdp-gapw-accurate.inp" = [{matcher = "XAS_excit_ener", tol = 1e-06, ref = 265.861962}]
-+"CH3-PBE-uks-xastdp-gapw-accurate.inp" = [{matcher = "XAS_excit_ener", tol = 1e-06, ref = 265.89049}]
++"CH3-PBE-uks-xastdp-gapw-accurate.inp" = [{matcher = "XAS_excit_ener", tol = 1e-06, ref = 265.881598}]
  "h2-rtbse-gapw-accurate.inp"           = [
    {matcher = "M115", tol = 1e-3, ref = 1.5029951e-06},
    {matcher = "M116", tol = 1e-5, ref = 0.00000000E+000}
 diff --git a/tests/QS/regtest-admm-qps-2/TEST_FILES.toml b/tests/QS/regtest-admm-qps-2/TEST_FILES.toml
-index cbd3597..514fcf3 100644
+index cbd3597..94ba01f 100644
 --- a/tests/QS/regtest-admm-qps-2/TEST_FILES.toml
 +++ b/tests/QS/regtest-admm-qps-2/TEST_FILES.toml
 @@ -12,7 +12,7 @@
@@ -188,7 +247,7 @@ index cbd3597..514fcf3 100644
  ]
  "O2-ADMMP-HYB_geopt.inp"        = [{matcher = "M011", tol = 1.0e-10, ref = -31.822257130007888}]
 -"O2-ADMMP-RI_stress.inp"        = [{matcher = "M031", tol = 1.0e-7, ref = 27224.0837689}]
-+"O2-ADMMP-RI_stress.inp"        = [{matcher = "M031", tol = 1.0e-6, ref = 29745.8586}]
++"O2-ADMMP-RI_stress.inp"        = [{matcher = "M031", tol = 1.0e-6, ref = 29656.7112104}]
  "O2-ADMMQ-GAPW_stress.inp"      = [{matcher = "M031", tol = 1.0e-8, ref = 25073.5738625}]
  "O2-ADMMS-GAPW-NLCC_stress.inp" = [
    {matcher = "M011", tol = 1.0e-10, ref = -30.881123855802954},
@@ -230,6 +289,27 @@ index f5f0580..bb20dc8 100644
 -"H2_rigpw.inp"                      = [{matcher = "E_total", tol = 5.0E-10, ref = -1.188555459589530}]
 +"H2_rigpw.inp"                      = [{matcher = "E_total", tol = 5.0E-10, ref = -1.16198772657607}]
  #EOF
+diff --git a/tests/QS/regtest-gw-realspace-kp/TEST_FILES.toml b/tests/QS/regtest-gw-realspace-kp/TEST_FILES.toml
+index 09657d2..49b081b 100644
+--- a/tests/QS/regtest-gw-realspace-kp/TEST_FILES.toml
++++ b/tests/QS/regtest-gw-realspace-kp/TEST_FILES.toml
+@@ -71,14 +71,14 @@
+ ]
+ # Test 14 with the reference RI pool of AUTO_RI limited to l <= 1 (LMAX): smaller pool, other RI basis.
+ "22_RIRS_G0W0_PBE_2D_AUTO_RI_H2_pool_lmax_1.inp"      = [
+-  {matcher = "Auto_RI_Pool_Size", tol = 1e-12, ref = 20},
++  {matcher = "Auto_RI_Pool_Size", tol = 1e-12, ref = 22.0},
+   {matcher = "Auto_RI_Size", tol = 1e-12, ref = 8},
+   {matcher = "E_G0W0_indirect_gap", tol = 1e-3, ref = 22.641},
+   {matcher = "E_G0W0_direct_gap", tol = 1e-3, ref = 23.510}
+ ]
+ # Test 14 with the reference RI pool of AUTO_RI limited to l = 0 (LMAX): only s functions in the pool.
+ "23_RIRS_G0W0_PBE_2D_AUTO_RI_H2_pool_lmax_0.inp"      = [
+-  {matcher = "Auto_RI_Pool_Size", tol = 1e-12, ref = 14},
++  {matcher = "Auto_RI_Pool_Size", tol = 1e-12, ref = 16.0},
+   {matcher = "Auto_RI_Size", tol = 1e-12, ref = 6},
+   {matcher = "E_G0W0_indirect_gap", tol = 1e-3, ref = 22.716},
+   {matcher = "E_G0W0_direct_gap", tol = 1e-3, ref = 23.612}
 diff --git a/tests/QS/regtest-gw/G0W0_CuH_PBE_auto_RI_AUX.inp b/tests/QS/regtest-gw/G0W0_CuH_PBE_auto_RI_AUX.inp
 new file mode 100644
 index 0000000..06c25e2
@@ -298,17 +378,17 @@ index 0000000..06c25e2
 +  &END SUBSYS
 +&END FORCE_EVAL
 diff --git a/tests/QS/regtest-gw/TEST_FILES.toml b/tests/QS/regtest-gw/TEST_FILES.toml
-index 249ffe0..050cca7 100644
+index 249ffe0..086712b 100644
 --- a/tests/QS/regtest-gw/TEST_FILES.toml
 +++ b/tests/QS/regtest-gw/TEST_FILES.toml
 @@ -17,4 +17,5 @@
  "static_COHSEX_H2O_PBE_HFX_window.inp"       = [{matcher = "E_static_COHSEX_gap_DG", tol = 1e-04, ref = 18.021}]
  "BSE_static_COHSEX_H2O_PBE_diagonal_TDA.inp" = [{matcher = "BSE_1st_excit_ener_TDA", tol = 2e-05, ref = 9.9944}]
  "BSE_static_COHSEX_H2O_PBE_qp_update.inp"    = [{matcher = "BSE_1st_excit_ener", tol = 2e-05, ref = 9.8616}]
-+"G0W0_CuH_PBE_auto_RI_AUX.inp"               = [{matcher = "E_G0W0_gap", tol = 1e-04, ref = 3.9895}]
++"G0W0_CuH_PBE_auto_RI_AUX.inp"               = [{matcher = "E_G0W0_gap", tol = 1e-04, ref = 3.9861}]
  #EOF
 diff --git a/tests/QS/regtest-gw2x/TEST_FILES.toml b/tests/QS/regtest-gw2x/TEST_FILES.toml
-index ae13d44..057a5e0 100644
+index ae13d44..88266c7 100644
 --- a/tests/QS/regtest-gw2x/TEST_FILES.toml
 +++ b/tests/QS/regtest-gw2x/TEST_FILES.toml
 @@ -1,16 +1,16 @@
@@ -316,25 +396,27 @@ index ae13d44..057a5e0 100644
  #Checking basic calculations with the 2 approaches to GW2X: psudo-canonical and GW2X*
 -"H2O-B3LYP-pseudo_cano.inp"   = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 538.170258}]
 -"H2O-B3LYP-GW2Xs.inp"         = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 537.831758}]
-+"H2O-B3LYP-pseudo_cano.inp"   = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 538.168403}]
-+"H2O-B3LYP-GW2Xs.inp"         = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 537.829901}]
++"H2O-B3LYP-pseudo_cano.inp"   = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 538.173979}]
++"H2O-B3LYP-GW2Xs.inp"         = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 537.835498}]
  #Checking the individual scaling of spin-contributions (here using SCS-MP2)
 -"HCN-PBE0-SCS_GW2X.inp"       = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 404.812165}]
-+"HCN-PBE0-SCS_GW2X.inp"       = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 404.810747}]
++"HCN-PBE0-SCS_GW2X.inp"       = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 404.823875}]
  #Checking unrestricted KS ground state
 -"O2-HF-uks.inp"               = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 524.866496}]
-+"O2-HF-uks.inp"               = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 524.866533}]
++"O2-HF-uks.inp"               = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 524.867087}]
  #Checking the use of ADMM, pseudo-potentials and varying batch size
 -"CH3F-PBEh-admm-pseudo.inp"   = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 680.048962}]
-+"CH3F-PBEh-admm-pseudo.inp"   = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 680.048811}]
++"CH3F-PBEh-admm-pseudo.inp"   = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 680.049712}]
  #Checking PBCs (non-practical calculations)
- "Ne-pbc-shortrange.inp"       = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 904.378971}]
- "Ne-pbc-truncated.inp"        = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 919.922795}]
+-"Ne-pbc-shortrange.inp"       = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 904.378971}]
+-"Ne-pbc-truncated.inp"        = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 919.922795}]
++"Ne-pbc-shortrange.inp"       = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 904.39129}]
++"Ne-pbc-truncated.inp"        = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 919.935611}]
  #XPS only calculation, bypassing all XAS_TDP stuff
 -"SiH4-HF-xps_only.inp"        = [{matcher = "M091", tol = 1e-08, ref = 106.675736}]
 -"SiH4-BHandHLYP-xps_only.inp" = [{matcher = "M091", tol = 1e-08, ref = 106.089668}]
-+"SiH4-HF-xps_only.inp"        = [{matcher = "M091", tol = 1e-08, ref = 106.675738}]
-+"SiH4-BHandHLYP-xps_only.inp" = [{matcher = "M091", tol = 1e-08, ref = 106.08967}]
++"SiH4-HF-xps_only.inp"        = [{matcher = "M091", tol = 1e-08, ref = 106.677074}]
++"SiH4-BHandHLYP-xps_only.inp" = [{matcher = "M091", tol = 1e-08, ref = 106.091103}]
 diff --git a/tests/QS/regtest-harris/TEST_FILES.toml b/tests/QS/regtest-harris/TEST_FILES.toml
 index 132ae05..cd45b87 100644
 --- a/tests/QS/regtest-harris/TEST_FILES.toml
@@ -349,7 +431,7 @@ index 132ae05..cd45b87 100644
  "he_cube_ls_scf.inp"                             = [{matcher = "M011", tol = 1e-009, ref = -1.773125551436640}]
  "he_external_density_guess.inp"                  = [{matcher = "M011", tol = 1e-009, ref = -1.773125551407389}]
 diff --git a/tests/QS/regtest-hfx-ri-2/TEST_FILES.toml b/tests/QS/regtest-hfx-ri-2/TEST_FILES.toml
-index fffcea7..5b6b208 100644
+index fffcea7..a7ca725 100644
 --- a/tests/QS/regtest-hfx-ri-2/TEST_FILES.toml
 +++ b/tests/QS/regtest-hfx-ri-2/TEST_FILES.toml
 @@ -1,10 +1,10 @@
@@ -358,39 +440,76 @@ index fffcea7..5b6b208 100644
 -"CH-hfx-ri-mo.inp"              = [{matcher = "M011", tol = 1.0E-9, ref = -38.2677180391919}]
 -"Ne-hfx-pbc-metric-rho.inp"     = [{matcher = "M011", tol = 1.0E-9, ref = -636.7201343805863}]
 -"Ne-hfx-pbc-metric-mo.inp"      = [{matcher = "M011", tol = 1.0E-9, ref = -635.5117521331225}]
-+"CH-hfx-ri-rho.inp"             = [{matcher = "M011", tol = 1.0E-8, ref = -38.26488264484492}]
-+"CH-hfx-ri-mo.inp"              = [{matcher = "M011", tol = 1.0E-9, ref = -38.26778050645796}]
-+"Ne-hfx-pbc-metric-rho.inp"     = [{matcher = "M011", tol = 1.0E-9, ref = -636.706364507774}]
-+"Ne-hfx-pbc-metric-mo.inp"      = [{matcher = "M011", tol = 1.0E-9, ref = -635.4972595737976}]
- "CH3-b3lyp-ADMM.inp"            = [{matcher = "M011", tol = 1.0E-9, ref = -7.330982282051478}]
+-"CH3-b3lyp-ADMM.inp"            = [{matcher = "M011", tol = 1.0E-9, ref = -7.330982282051478}]
 -"H2O-pbe0-stress-truncated.inp" = [{matcher = "M031", tol = 1.0E-8, ref = 1.10578148678E+04}]
 -"H2O-hfx-stress-identity.inp"   = [{matcher = "M031", tol = 1.0E-8, ref = 7.89429744040E+03}]
-+"H2O-pbe0-stress-truncated.inp" = [{matcher = "M031", tol = 1.0E-8, ref = 11095.095738}]
-+"H2O-hfx-stress-identity.inp"   = [{matcher = "M031", tol = 1.0E-8, ref = 7859.70773604}]
++"CH-hfx-ri-rho.inp"             = [{matcher = "M011", tol = 1.0E-8, ref = -38.26506849900356}]
++"CH-hfx-ri-mo.inp"              = [{matcher = "M011", tol = 1.0E-9, ref = -38.26798568739398}]
++"Ne-hfx-pbc-metric-rho.inp"     = [{matcher = "M011", tol = 1.0E-9, ref = -636.8854021459573}]
++"Ne-hfx-pbc-metric-mo.inp"      = [{matcher = "M011", tol = 1.0E-9, ref = -635.6772716996466}]
++"CH3-b3lyp-ADMM.inp"            = [{matcher = "M011", tol = 1.0E-9, ref = -7.330534249054321}]
++"H2O-pbe0-stress-truncated.inp" = [{matcher = "M031", tol = 1.0E-8, ref = 11095.0495767}]
++"H2O-hfx-stress-identity.inp"   = [{matcher = "M031", tol = 1.0E-8, ref = 7819.00360358}]
  "He_debug.inp"                  = []
  #EOF
+diff --git a/tests/QS/regtest-hfx-ri-rs-gamma/TEST_FILES.toml b/tests/QS/regtest-hfx-ri-rs-gamma/TEST_FILES.toml
+index fe09312..6cfe81e 100644
+--- a/tests/QS/regtest-hfx-ri-rs-gamma/TEST_FILES.toml
++++ b/tests/QS/regtest-hfx-ri-rs-gamma/TEST_FILES.toml
+@@ -5,10 +5,10 @@
+ "04_RIRS_HF_H2O_2D_TRUNCATED.inp"          = [{matcher = "M011", tol = 1e-8, ref = -16.872334641039906}]
+ "05_RIRS_HF_He_3D_COULOMB.inp"             = [{matcher = "M011", tol = 1e-8, ref = -5.793885330946492}]
+ "06_RIRS_PBE0_OH_3D_UKS_MIX_CL.inp"        = [{matcher = "M011", tol = 1e-8, ref = -15.953403490023875}]
+-"07_RIRS_HF_He_3D_COULOMB_AUTO_RI.inp"     = [{matcher = "M011", tol = 1e-8, ref = -5.809937575908463}]
+-"08_RIRS_PBE0_CH4_0D_ADMM_AUTO_RI.inp"     = [{matcher = "M011", tol = 1e-8, ref = -8.076282022505829}]
++"07_RIRS_HF_He_3D_COULOMB_AUTO_RI.inp"     = [{matcher = "M011", tol = 1e-8, ref = -5.809936917953255}]
++"08_RIRS_PBE0_CH4_0D_ADMM_AUTO_RI.inp"     = [{matcher = "M011", tol = 1e-8, ref = -8.076273538263491}]
+ "09_RIRS_HF_He_3D_SHORTRANGE.inp"          = [{matcher = "M011", tol = 1e-8, ref = -5.084070845489001}]
+-"10_RIRS_HF_H2O_2D_SHORTRANGE_AUTO_RI.inp" = [{matcher = "M011", tol = 1e-8, ref = -15.553764793277157}]
+-"11_RIRS_H2_band_structure.inp"            = [{matcher = "Band_first_eigenvalue", tol = 1e-6, ref = -13.96215553}]
++"10_RIRS_HF_H2O_2D_SHORTRANGE_AUTO_RI.inp" = [{matcher = "M011", tol = 1e-8, ref = -15.558201775971344}]
++"11_RIRS_H2_band_structure.inp"            = [{matcher = "Band_first_eigenvalue", tol = 1e-6, ref = -13.96221111}]
+ # real-time TDDFT of the cation with ADMM: exchange matrix of the complex density matrix
+-"12_RIRS_PBE0_H2O_0D_UKS_ADMM_RTP.inp"     = [{matcher = "E_total", tol = 1e-8, ref = -16.618577790182329}]
++"12_RIRS_PBE0_H2O_0D_UKS_ADMM_RTP.inp"     = [{matcher = "E_total", tol = 1e-8, ref = -16.61858037654397}]
+diff --git a/tests/QS/regtest-hfx-ri/H2O-hfx-periodic-ri-mix_cl_trunc.inp b/tests/QS/regtest-hfx-ri/H2O-hfx-periodic-ri-mix_cl_trunc.inp
+index 82df535..6c6099e 100644
+--- a/tests/QS/regtest-hfx-ri/H2O-hfx-periodic-ri-mix_cl_trunc.inp
++++ b/tests/QS/regtest-hfx-ri/H2O-hfx-periodic-ri-mix_cl_trunc.inp
+@@ -34,7 +34,7 @@
+         &END INTERACTION_POTENTIAL
+         &RI
+           CALC_COND_NUM T
+-          CUTOFF_RADIUS 1.5
++          CUTOFF_RADIUS 2.5  ! the energy is not bounded from below with an RI metric of 1.5 Angstrom
+           EPS_PGF_ORB 1.0E-04
+           2C_MATRIX_FUNCTIONS DIAG
+         &END RI
 diff --git a/tests/QS/regtest-hfx-ri/TEST_FILES.toml b/tests/QS/regtest-hfx-ri/TEST_FILES.toml
-index 7e0d4c0..4e67491 100644
+index 7e0d4c0..a7831bd 100644
 --- a/tests/QS/regtest-hfx-ri/TEST_FILES.toml
 +++ b/tests/QS/regtest-hfx-ri/TEST_FILES.toml
 @@ -1,13 +1,13 @@
 -"H2O-hfx-coulomb.inp"                  = [{matcher = "E_total", tol = 1.0E-09, ref = -75.96344483562591}]
 -"H2O-hfx-identity.inp"                 = [{matcher = "E_total", tol = 2.0E-10, ref = -76.00818468795198}]
-+"H2O-hfx-coulomb.inp"                  = [{matcher = "E_total", tol = 1.0E-09, ref = -75.96347694352411}]
-+"H2O-hfx-identity.inp"                 = [{matcher = "E_total", tol = 2.0E-10, ref = -76.01080742935659}]
- "H2O-hfx-periodic-ri-truncated.inp"    = [{matcher = "E_total", tol = 1.0E-11, ref = -67.51965939381094}]
- "H2O-hfx-periodic-ri-mix_cl_trunc.inp" = [{matcher = "E_total", tol = 1.0E-11, ref = -65.80781719886053}]
+-"H2O-hfx-periodic-ri-truncated.inp"    = [{matcher = "E_total", tol = 1.0E-11, ref = -67.51965939381094}]
+-"H2O-hfx-periodic-ri-mix_cl_trunc.inp" = [{matcher = "E_total", tol = 1.0E-11, ref = -65.80781719886053}]
 -"H2O-hybrid-b3lyp.inp"                 = [{matcher = "E_total", tol = 1.0E-12, ref = -76.29352168308112}]
 -"CH-hfx-ri-mo.inp"                     = [{matcher = "E_total", tol = 1.0E-12, ref = -38.20089451245833}]
 -"CH-hfx-ri-rho.inp"                    = [{matcher = "E_total", tol = 3.0E-10, ref = -38.26515058472813}]
 -"CH3-ADMM.inp"                         = [{matcher = "E_total", tol = 3.0E-12, ref = -7.40024865658036}]
-+"H2O-hybrid-b3lyp.inp"                 = [{matcher = "E_total", tol = 1.0E-12, ref = -76.29352650635039}]
-+"CH-hfx-ri-mo.inp"                     = [{matcher = "E_total", tol = 1.0E-12, ref = -38.20095598985912}]
-+"CH-hfx-ri-rho.inp"                    = [{matcher = "E_total", tol = 3.0E-10, ref = -38.2652146144986}]
-+"CH3-ADMM.inp"                         = [{matcher = "E_total", tol = 3.0E-12, ref = -7.40034426856344}]
- "CH3-hfx-converged.inp"                = [{matcher = "E_total", tol = 1.0E-10, ref = -7.21317210062501}]
+-"CH3-hfx-converged.inp"                = [{matcher = "E_total", tol = 1.0E-10, ref = -7.21317210062501}]
 -"Ne-hybrid-periodic-shortrange.inp"    = [{matcher = "E_total", tol = 5.0E-11, ref = -772.9611324742208}]
-+"Ne-hybrid-periodic-shortrange.inp"    = [{matcher = "E_total", tol = 5.0E-11, ref = -772.9614410601584}]
++"H2O-hfx-coulomb.inp"                  = [{matcher = "E_total", tol = 1.0E-09, ref = -75.96547059849767}]
++"H2O-hfx-identity.inp"                 = [{matcher = "E_total", tol = 2.0E-10, ref = -75.99575353240982}]
++"H2O-hfx-periodic-ri-truncated.inp"    = [{matcher = "E_total", tol = 1.0E-11, ref = -67.51497430816573}]
++"H2O-hfx-periodic-ri-mix_cl_trunc.inp" = [{matcher = "E_total", tol = 1.0E-11, ref = -65.871991593605159}]
++"H2O-hybrid-b3lyp.inp"                 = [{matcher = "E_total", tol = 1.0E-12, ref = -76.29383984839262}]
++"CH-hfx-ri-mo.inp"                     = [{matcher = "E_total", tol = 1.0E-12, ref = -38.20115211319827}]
++"CH-hfx-ri-rho.inp"                    = [{matcher = "E_total", tol = 3.0E-10, ref = -38.2654028919725}]
++"CH3-ADMM.inp"                         = [{matcher = "E_total", tol = 3.0E-12, ref = -7.40034440571955}]
++"CH3-hfx-converged.inp"                = [{matcher = "E_total", tol = 1.0E-10, ref = -7.21317311164788}]
++"Ne-hybrid-periodic-shortrange.inp"    = [{matcher = "E_total", tol = 5.0E-11, ref = -772.9714585831437}]
  "H2-uspp-admm.inp"                     = [
    {matcher = "M011", tol = 1.0e-10, ref = -1.420931809113573},
    {matcher = "Atomic_force_1_z", tol = 1.0e-7, ref = -4.53307024e-2},
@@ -422,21 +541,22 @@ index d3f67a8..c7353af 100644
  "GaAs_eps_ppnl.inp" = [{matcher = "E_total", tol = 1.0E-09, ref = -80.926895443305128}]
  #EOF
 diff --git a/tests/QS/regtest-kp-hfx-ri-2/TEST_FILES.toml b/tests/QS/regtest-kp-hfx-ri-2/TEST_FILES.toml
-index 242bd6b..1dfa72c 100644
+index 242bd6b..3106a8d 100644
 --- a/tests/QS/regtest-kp-hfx-ri-2/TEST_FILES.toml
 +++ b/tests/QS/regtest-kp-hfx-ri-2/TEST_FILES.toml
 @@ -1,6 +1,6 @@
 -"diamond_gapw_tc.inp"    = [{matcher = "M011", tol = 1.0E-10, ref = -75.01622640987165}]
-+"diamond_gapw_tc.inp"    = [{matcher = "M011", tol = 1.0E-10, ref = -75.01624456113012}]
++"diamond_gapw_tc.inp"    = [{matcher = "M011", tol = 1.0E-10, ref = -75.0166787741784}]
  "diamond_gpw_stress.inp" = [{matcher = "M007", tol = 4e-7, ref = -10.2633929791}]
 -"hBN_gapw_ovlp.inp"      = [{matcher = "M011", tol = 1.0E-10, ref = -86.260185593662356}]
-+"hBN_gapw_ovlp.inp"      = [{matcher = "M011", tol = 1.0E-10, ref = -86.28149468768814}]
- "hBN_gpw_pbe0.inp"       = [{matcher = "M011", tol = 1.0E-10, ref = -8.628329595932291}]
+-"hBN_gpw_pbe0.inp"       = [{matcher = "M011", tol = 1.0E-10, ref = -8.628329595932291}]
 -"LiH_gapw_stress.inp"    = [{matcher = "M031", tol = 1.0E-8, ref = -2.20168679931E+04}]
-+"LiH_gapw_stress.inp"    = [{matcher = "M031", tol = 1.0E-8, ref = -22022.6317561}]
++"hBN_gapw_ovlp.inp"      = [{matcher = "M011", tol = 1.0E-10, ref = -86.27105099601914}]
++"hBN_gpw_pbe0.inp"       = [{matcher = "M011", tol = 1.0E-10, ref = -8.628306981682218}]
++"LiH_gapw_stress.inp"    = [{matcher = "M031", tol = 1.0E-8, ref = -22022.2723404}]
  "He_debug.inp"           = []
 diff --git a/tests/QS/regtest-kp-hfx-ri-admm-2/TEST_FILES.toml b/tests/QS/regtest-kp-hfx-ri-admm-2/TEST_FILES.toml
-index 1f8c937..3316147 100644
+index 1f8c937..95e2f6a 100644
 --- a/tests/QS/regtest-kp-hfx-ri-admm-2/TEST_FILES.toml
 +++ b/tests/QS/regtest-kp-hfx-ri-admm-2/TEST_FILES.toml
 @@ -1,15 +1,15 @@
@@ -448,14 +568,14 @@ index 1f8c937..3316147 100644
 -"diamond_admmp.inp"                       = [{matcher = "M011", tol = 4.5E-9, ref = -8.14455421126431}]
 -"diamond_admms.inp"                       = [{matcher = "M011", tol = 1.0E-10, ref = -79.738004880335254}]
 -"diamond_admmq.inp"                       = [{matcher = "M031", tol = 1.0E-8, ref = -32847.2031644}]
-+"hBN_gpw_pbe0.inp"                        = [{matcher = "M011", tol = 1.0E-10, ref = -8.620976592685729}]
-+"LiH_gapw_pbex.inp"                       = [{matcher = "M011", tol = 2.0E-9, ref = -7.776732519018369}]
-+"LiH_gpw_none.inp"                        = [{matcher = "M011", tol = 1.0E-10, ref = -6.358898991872499}]
-+"LiH_gpw_none_kpsym.inp"                  = [{matcher = "M011", tol = 1.0E-10, ref = -6.358898991872501}]
-+"hBN_gapw_lsd_stress.inp"                 = [{matcher = "M031", tol = 1.0E-8, ref = -12459.7058552}]
-+"diamond_admmp.inp"                       = [{matcher = "M011", tol = 4.5E-9, ref = -8.146262306622086}]
-+"diamond_admms.inp"                       = [{matcher = "M011", tol = 1.0E-10, ref = -79.74819241225266}]
-+"diamond_admmq.inp"                       = [{matcher = "M031", tol = 1.0E-8, ref = -33635.0431569}]
++"hBN_gpw_pbe0.inp"                        = [{matcher = "M011", tol = 1.0E-10, ref = -8.621015165647544}]
++"LiH_gapw_pbex.inp"                       = [{matcher = "M011", tol = 2.0E-9, ref = -7.775705793032623}]
++"LiH_gpw_none.inp"                        = [{matcher = "M011", tol = 1.0E-10, ref = -6.359072477084372}]
++"LiH_gpw_none_kpsym.inp"                  = [{matcher = "M011", tol = 1.0E-10, ref = -6.359072477084375}]
++"hBN_gapw_lsd_stress.inp"                 = [{matcher = "M031", tol = 1.0E-8, ref = -12988.9089779}]
++"diamond_admmp.inp"                       = [{matcher = "M011", tol = 4.5E-9, ref = -8.14626331601703}]
++"diamond_admms.inp"                       = [{matcher = "M011", tol = 1.0E-10, ref = -79.74983918056152}]
++"diamond_admmq.inp"                       = [{matcher = "M031", tol = 1.0E-8, ref = -33634.7397523}]
  "H_debug.inp"                             = []
  "H2_admm_kpsym.inp"                       = [
 -  {matcher = "M011", tol = 1.0E-7, ref = -0.546176445420311},
@@ -465,8 +585,19 @@ index 1f8c937..3316147 100644
    {matcher = "M072", tol = 1.0E-6, ref = 0.0},
    {matcher = "Atomic_force_1_x", tol = 1.0E-3, ref = -2.03665739E-01},
    {matcher = "Atomic_force_1_y", tol = 1.0E-6, ref = 0.0},
+@@ -20,7 +20,7 @@
+ ]
+ "LiH_rhombohedral_shifted_admm_kpsym.inp" = [{matcher = "M011", tol = 1.0E-4, ref = -6.634963106026303}]
+ "H2_admm2_orbital_aux_fit_kpsym.inp"      = [
+-  {matcher = "M011", tol = 1.0E-8, ref = -0.546570357134902},
+-  {matcher = "M031", tol = 1.0E-6, ref = 1.88087870764E+04},
+-  {matcher = "Atomic_force_1_x", tol = 1.0E-6, ref = -2.04714748E-01}
++  {matcher = "M011", tol = 1.0E-8, ref = -0.546585508851906},
++  {matcher = "M031", tol = 1.0E-6, ref = 18805.3025712},
++  {matcher = "Atomic_force_1_x", tol = 1.0E-6, ref = -0.204675661}
+ ]
 diff --git a/tests/QS/regtest-kp-hfx-ri-admm/TEST_FILES.toml b/tests/QS/regtest-kp-hfx-ri-admm/TEST_FILES.toml
-index 9380a5b..a900c3a 100644
+index 9380a5b..6aeae85 100644
 --- a/tests/QS/regtest-kp-hfx-ri-admm/TEST_FILES.toml
 +++ b/tests/QS/regtest-kp-hfx-ri-admm/TEST_FILES.toml
 @@ -1,7 +1,7 @@
@@ -477,20 +608,218 @@ index 9380a5b..a900c3a 100644
 -"diamond_admmp.inp" = [{matcher = "M011", tol = 1.0E-9, ref = -9.695719679759836}]
 -"diamond_admmq.inp" = [{matcher = "M011", tol = 1.0E-10, ref = -10.048848278263998}]
 -"diamond_admms.inp" = [{matcher = "M011", tol = 1.0E-10, ref = -79.26273918551976}]
-+"hBN_gapw_lsd.inp"  = [{matcher = "M011", tol = 1.0E-10, ref = -12.024165055343545}]
-+"hBN_gpw_pbe0.inp"  = [{matcher = "M011", tol = 1.0E-10, ref = -11.42349652407107}]
-+"LiH_gapw_pbex.inp" = [{matcher = "M011", tol = 1.0E-10, ref = -7.649035796039423}]
-+"LiH_gpw_none.inp"  = [{matcher = "M011", tol = 1.0E-10, ref = -6.603605669075001}]
-+"diamond_admmp.inp" = [{matcher = "M011", tol = 1.0E-9, ref = -9.695066801809366}]
-+"diamond_admmq.inp" = [{matcher = "M011", tol = 1.0E-10, ref = -10.051326389302428}]
-+"diamond_admms.inp" = [{matcher = "M011", tol = 1.0E-10, ref = -79.27275540256983}]
++"hBN_gapw_lsd.inp"  = [{matcher = "M011", tol = 1.0E-10, ref = -12.026445946056256}]
++"hBN_gpw_pbe0.inp"  = [{matcher = "M011", tol = 1.0E-10, ref = -11.423475510007563}]
++"LiH_gapw_pbex.inp" = [{matcher = "M011", tol = 1.0E-10, ref = -7.647947573518243}]
++"LiH_gpw_none.inp"  = [{matcher = "M011", tol = 1.0E-10, ref = -6.603908215014163}]
++"diamond_admmp.inp" = [{matcher = "M011", tol = 1.0E-9, ref = -9.694950869531322}]
++"diamond_admmq.inp" = [{matcher = "M011", tol = 1.0E-10, ref = -10.051234839176736}]
++"diamond_admms.inp" = [{matcher = "M011", tol = 1.0E-10, ref = -79.28003457036647}]
+diff --git a/tests/QS/regtest-kp-hfx-ri-rs-admm/TEST_FILES.toml b/tests/QS/regtest-kp-hfx-ri-rs-admm/TEST_FILES.toml
+index 1c6e0d6..319b0ca 100644
+--- a/tests/QS/regtest-kp-hfx-ri-rs-admm/TEST_FILES.toml
++++ b/tests/QS/regtest-kp-hfx-ri-rs-admm/TEST_FILES.toml
+@@ -3,23 +3,23 @@
+ # REGULARIZATION_RI, RI_CUTOFF_ATTENUATION and CUTOFF_RADIUS_RL_AO; 04 ADMMQ PBE0 with
+ # Fermi-Dirac smearing, forces and stress; 05 ADMMS HSE06 band structure
+ "01_RIRS_PBE0_Si_ADMMP_forces_stress.inp"          = [
+-  {matcher = "M011", tol = 1e-8, ref = -7.869517427},
+-  {matcher = "FIST_atom_1_force_x", tol = 1e-5, ref = -0.0106159489},
+-  {matcher = "M031", tol = 1e-4, ref = -40912.17714}
++  {matcher = "M011", tol = 1e-8, ref = -7.869473681327075},
++  {matcher = "FIST_atom_1_force_x", tol = 1e-5, ref = -0.0106285778},
++  {matcher = "M031", tol = 1e-4, ref = -41016.5425005}
+ ]
+ "02_RIRS_PBE0_Si_ADMMS_forces_stress.inp"          = [
+-  {matcher = "M011", tol = 1e-8, ref = -7.86961211},
+-  {matcher = "FIST_atom_1_force_x", tol = 1e-5, ref = -0.0106090823},
+-  {matcher = "M031", tol = 1e-4, ref = -40913.30399}
++  {matcher = "M011", tol = 1e-8, ref = -7.869568382928909},
++  {matcher = "FIST_atom_1_force_x", tol = 1e-5, ref = -0.0106217063},
++  {matcher = "M031", tol = 1e-4, ref = -41017.6461846}
+ ]
+-"03_RIRS_HSE06_Si_ADMM2_UKS_energy.inp"            = [{matcher = "M011", tol = 1e-8, ref = -7.858204478}]
++"03_RIRS_HSE06_Si_ADMM2_UKS_energy.inp"            = [{matcher = "M011", tol = 1e-8, ref = -7.858129764948163}]
+ "04_RIRS_PBE0_Si_ADMMQ_smearing_forces_stress.inp" = [
+-  {matcher = "M011", tol = 1e-8, ref = -7.872298791},
+-  {matcher = "FIST_atom_1_force_x", tol = 1e-5, ref = -0.0104194988},
+-  {matcher = "M031", tol = 1e-4, ref = -42534.53113}
++  {matcher = "M011", tol = 1e-8, ref = -7.872255511405842},
++  {matcher = "FIST_atom_1_force_x", tol = 1e-5, ref = -0.0104319883},
++  {matcher = "M031", tol = 1e-4, ref = -42638.636469}
+ ]
+-"05_RIRS_HSE06_Si_ADMMS_band_structure.inp"        = [{matcher = "BS_band_5_energy", tol = 1e-6, ref = 6.55950519}]
++"05_RIRS_HSE06_Si_ADMMS_band_structure.inp"        = [{matcher = "BS_band_5_energy", tol = 1e-6, ref = 6.55886032}]
+ "hBN-hse-bands.inp"                                = [
+-  {matcher = "M011", tol = 1e-9, ref = -12.987930084741706},
+-  {matcher = "BS_band_5_energy", tol = 1e-6, ref = -0.54364489}
++  {matcher = "M011", tol = 1e-9, ref = -12.987909518764836},
++  {matcher = "BS_band_5_energy", tol = 1e-6, ref = -0.54422297}
+ ]
+diff --git a/tests/QS/regtest-kp-hfx-ri-rs/03_RIRS_HF_Si_force_debug.inp b/tests/QS/regtest-kp-hfx-ri-rs/03_RIRS_HF_Si_force_debug.inp
+index 07d9648..7f5eeac 100644
+--- a/tests/QS/regtest-kp-hfx-ri-rs/03_RIRS_HF_Si_force_debug.inp
++++ b/tests/QS/regtest-kp-hfx-ri-rs/03_RIRS_HF_Si_force_debug.inp
+@@ -51,7 +51,7 @@
+           POTENTIAL_TYPE COULOMB
+         &END INTERACTION_POTENTIAL
+         &RI_RS
+-          EPS_FILTER 1.0E-2
++          EPS_FILTER 1.0E-6
+           &AUTO_RI
+             RI_AO_RATIO 2
+           &END AUTO_RI
+diff --git a/tests/QS/regtest-kp-hfx-ri-rs/H2_slab.inc b/tests/QS/regtest-kp-hfx-ri-rs/H2_slab.inc
+index c502303..82186f6 100644
+--- a/tests/QS/regtest-kp-hfx-ri-rs/H2_slab.inc
++++ b/tests/QS/regtest-kp-hfx-ri-rs/H2_slab.inc
+@@ -49,7 +49,7 @@
+           @ENDIF
+         &END INTERACTION_POTENTIAL
+         &RI_RS
+-          EPS_FILTER 1.0E-6
++          EPS_FILTER 1.0E-10
+           &AUTO_RI
+             RI_AO_RATIO 3
+           &END AUTO_RI
+diff --git a/tests/QS/regtest-kp-hfx-ri-rs/TEST_FILES.toml b/tests/QS/regtest-kp-hfx-ri-rs/TEST_FILES.toml
+index 694c756..b3247a1 100644
+--- a/tests/QS/regtest-kp-hfx-ri-rs/TEST_FILES.toml
++++ b/tests/QS/regtest-kp-hfx-ri-rs/TEST_FILES.toml
+@@ -10,89 +10,89 @@
+ # REBUILD_EPS_SCF_FACTOR (one rebuild of the AUTO_RI basis on the grid of the start)
+ # and OCC_EMPTY_FRONTIER_ORBITAL_WINDOW; 11 nearly linearly dependent AOs with a negative
+ # eigenvalue of the overlap matrix from the screening. ADMM: QS/regtest-kp-hfx-ri-rs-admm
+-"01_RIRS_HF_Si_energy.inp"                    = [{matcher = "M011", tol = 1e-8, ref = -7.614305533}]
++"01_RIRS_HF_Si_energy.inp"                    = [{matcher = "M011", tol = 1e-8, ref = -7.614088156300724}]
+ "02_RIRS_PBE0_Si_UKS_GAPW_forces_stress.inp"  = [
+-  {matcher = "M011", tol = 1e-8, ref = -7.827075743},
+-  {matcher = "FIST_atom_1_force_x", tol = 1e-5, ref = -0.0147146211},
+-  {matcher = "M031", tol = 1e-4, ref = 347.5852481}
++  {matcher = "M011", tol = 1e-8, ref = -7.827028532139804},
++  {matcher = "FIST_atom_1_force_x", tol = 1e-5, ref = -0.014721005},
++  {matcher = "M031", tol = 1e-4, ref = 236.804125237}
+ ]
+ "03_RIRS_HF_Si_force_debug.inp"               = [{matcher = "DEBUG_force_sum", tol = 5.0E-5, ref = 0.0000000}]
+ "04_RIRS_PBE0_Al_smearing_forces_stress.inp"  = [
+-  {matcher = "M011", tol = 1e-8, ref = -4.045917211},
+-  {matcher = "FIST_atom_1_force_x", tol = 1e-5, ref = -0.0118064726},
++  {matcher = "M011", tol = 1e-8, ref = -4.045916781985502},
++  {matcher = "FIST_atom_1_force_x", tol = 1e-5, ref = -0.0118135017},
+   {matcher = "M031", tol = 1e-4, ref = 252970.1338}
+ ]
+ "05_RIRS_HSE06_HI_soc_forces_stress.inp"      = [
+-  {matcher = "M011", tol = 1e-8, ref = -12.00467627},
+-  {matcher = "FIST_atom_1_force_x", tol = 1e-5, ref = -0.0125155730},
+-  {matcher = "M031", tol = 1e-4, ref = 14944.82499}
++  {matcher = "M011", tol = 1e-8, ref = -12.004548451748265},
++  {matcher = "FIST_atom_1_force_x", tol = 1e-5, ref = -0.0125152743},
++  {matcher = "M031", tol = 1e-4, ref = 14903.8190314}
+ ]
+ "06_RIRS_MIX_CL_Si_forces_stress.inp"         = [
+-  {matcher = "M011", tol = 1e-8, ref = -8.398361982},
+-  {matcher = "FIST_atom_1_force_x", tol = 1e-5, ref = -0.0159347738},
+-  {matcher = "M031", tol = 1e-4, ref = -93403.6349}
++  {matcher = "M011", tol = 1e-8, ref = -8.39826466588517},
++  {matcher = "FIST_atom_1_force_x", tol = 1e-5, ref = -0.0159452521},
++  {matcher = "M031", tol = 1e-4, ref = -93631.2719256}
+ ]
+ "07_RIRS_HSE06_Si_restart_band_structure.inp" = [
+-  {matcher = "M011", tol = 1e-8, ref = -7.820268738},
+-  {matcher = "BS_band_5_energy", tol = 1e-6, ref = 10.70093994}
++  {matcher = "M011", tol = 1e-8, ref = -7.820224073216193},
++  {matcher = "BS_band_5_energy", tol = 1e-6, ref = 10.70017203}
+ ]
+ "08_RIRS_HF_Si_numeric_dlp_forces_stress.inp" = [
+-  {matcher = "M011", tol = 1e-8, ref = -7.573919811},
+-  {matcher = "FIST_atom_1_force_x", tol = 1e-5, ref = -0.00943951587},
+-  {matcher = "M031", tol = 1e-4, ref = -168361.2025}
++  {matcher = "M011", tol = 1e-8, ref = -7.573801178022629},
++  {matcher = "FIST_atom_1_force_x", tol = 1e-5, ref = -0.00946439503},
++  {matcher = "M031", tol = 1e-4, ref = -168488.368122}
+ ]
+ "09_RIRS_HF_HI_soc_forces_stress.inp"         = [
+-  {matcher = "M011", tol = 1e-8, ref = -11.72229475},
+-  {matcher = "FIST_atom_1_force_x", tol = 1e-5, ref = 0.0158826985},
+-  {matcher = "M031", tol = 1e-4, ref = -5179.09292}
++  {matcher = "M011", tol = 1e-8, ref = -11.721620568383825},
++  {matcher = "FIST_atom_1_force_x", tol = 1e-5, ref = 0.0158449123},
++  {matcher = "M031", tol = 1e-4, ref = -5417.56084701}
+ ]
+-"10_RIRS_HF_Si_rebuild_auto_ri.inp"           = [{matcher = "M011", tol = 1e-8, ref = -7.58730884}]
+-"11_RIRS_HF_He_overlap_eigenvalue.inp"        = [{matcher = "M011", tol = 1e-8, ref = -2.808117257}]
++"10_RIRS_HF_Si_rebuild_auto_ri.inp"           = [{matcher = "M011", tol = 1e-8, ref = -7.587075084814227}]
++"11_RIRS_HF_He_overlap_eigenvalue.inp"        = [{matcher = "M011", tol = 1e-8, ref = -2.808288619815752}]
+ # Atoms of the H chain more than 5 Angstrom apart are outside the range of the overlap: their density matrix
+ # elements must not get lost in the SCF (13 Broyden mixing, 14 ADIIS)
+-"13_RIRS_HF_H_chain_distant_atoms.inp"        = [{matcher = "M011", tol = 1e-8, ref = -4.924307224}]
+-"14_RIRS_HF_H_chain_distant_atoms_ADIIS.inp"  = [{matcher = "M011", tol = 1e-8, ref = -4.924307934}]
++"13_RIRS_HF_H_chain_distant_atoms.inp"        = [{matcher = "M011", tol = 1e-8, ref = -4.929019561068612}]
++"14_RIRS_HF_H_chain_distant_atoms_ADIIS.inp"  = [{matcher = "M011", tol = 1e-8, ref = -4.929020007020197}]
+ # The same Gamma point via two explicit KPOINTS schemes. RUN_TYPE DEBUG stops if the analytic stress or the
+ # analytic force on atom 1 (15 and 17: x, 16: y and z) deviates from finite differences of the energy by more
+ # than the tolerance; the forces on atom 2 in 15 and 16 are compared with reference values.
+ # M011 is the energy at the last displaced geometry and therefore differs between 15 and 16.
+ "15_RIRS_HF_H2_Gamma.inp"                     = [
+-  {matcher = "M011", tol = 1e-8, ref = -1.129207348826846},
++  {matcher = "M011", tol = 1e-8, ref = -1.12920415317309},
+   {matcher = "Atomic_force_2_x", tol = 1e-5, ref = 0.0542846589},
+   {matcher = "Atomic_force_2_y", tol = 1e-5, ref = -0.0160360623},
+   {matcher = "Atomic_force_2_z", tol = 1e-5, ref = -0.0647286552},
+-  {matcher = "M031", tol = 1e-4, ref = -4.62281580E-05}
++  {matcher = "M031", tol = 1e-4, ref = -4.62206458534e-05}
+ ]
+ "16_RIRS_HF_H2_1x1x1.inp"                     = [
+-  {matcher = "M011", tol = 1e-8, ref = -1.129246258762380},
++  {matcher = "M011", tol = 1e-8, ref = -1.129243062994482},
+   {matcher = "Atomic_force_2_x", tol = 1e-5, ref = 0.0542846589},
+   {matcher = "Atomic_force_2_y", tol = 1e-5, ref = -0.0160360623},
+   {matcher = "Atomic_force_2_z", tol = 1e-5, ref = -0.0647286552},
+-  {matcher = "M031", tol = 1e-4, ref = -4.62281580E-05}
++  {matcher = "M031", tol = 1e-4, ref = -4.62206458714e-05}
+ ]
+ # Negative short-range exchange via MIX_CL. Reference from SHORTRANGE with FRACTION -1.
+ "17_RIRS_H2_Gamma_signed_MIX_CL.inp"          = [
+-  {matcher = "M011", tol = 1e-8, ref = -0.256356769612711},
++  {matcher = "M011", tol = 1e-8, ref = -0.256359405820472},
+   {matcher = "DEBUG_force_sum", tol = 5e-5, ref = 0.0},
+   {matcher = "DEBUG_stress_sum", tol = 1e-5, ref = 0.0}
+ ]
+ # SCF started from the restart file of a PBE calculation with another k-point mesh and a shorter neighbor list:
+ # three SCF steps with Broyden mixing, starting from the density matrix of that file
+ "18_PBE_Si_energy.inp"                        = [{matcher = "M011", tol = 1e-8, ref = -7.818063430924926}]
+-"19_RIRS_HSE06_Si_restart_from_PBE.inp"       = [{matcher = "M011", tol = 1e-8, ref = -7.838391950037067}]
++"19_RIRS_HSE06_Si_restart_from_PBE.inp"       = [{matcher = "M011", tol = 1e-8, ref = -7.838341500672617}]
+ # Two-dimensional exchange with out-of-plane forces and in-plane stress.
+ "20_RIRS_HF_H2_slab.inp"                      = [
+-  {matcher = "M011", tol = 1e-8, ref = -1.095285402497521},
++  {matcher = "M011", tol = 1e-8, ref = -1.09529757483428},
+   {matcher = "QS_atom_1_force_z", tol = 1e-5, ref = 0.0711609138},
+-  {matcher = "M031", tol = 1e-4, ref = 5.52066170583e-06}
++  {matcher = "M031", tol = 1e-4, ref = 5.52468021303e-06}
+ ]
+ "21_RIRS_H2_slab_short_range.inp"             = [
+-  {matcher = "M011", tol = 1e-8, ref = -0.798759451766504},
+-  {matcher = "QS_atom_2_force_y", tol = 1e-5, ref = 0.00153799263},
+-  {matcher = "M031", tol = 1e-4, ref = 5.85093681451e-06}
++  {matcher = "M011", tol = 1e-8, ref = -0.79875787607581},
++  {matcher = "QS_atom_2_force_y", tol = 1e-5, ref = 0.00153804658},
++  {matcher = "M031", tol = 1e-4, ref = 5.85200668619e-06}
+ ]
+ "22_RIRS_H2_slab_mix_cl.inp"                  = [
+-  {matcher = "M011", tol = 1e-8, ref = -0.877672298386174},
+-  {matcher = "QS_atom_2_force_y", tol = 1e-5, ref = 0.00354855013},
++  {matcher = "M011", tol = 1e-8, ref = -0.877678111687648},
++  {matcher = "QS_atom_2_force_y", tol = 1e-5, ref = 0.00354839028},
+   {matcher = "M031", tol = 1e-4, ref = 1.74209530227e-05}
+ ]
 diff --git a/tests/QS/regtest-kp-hfx-ri/TEST_FILES.toml b/tests/QS/regtest-kp-hfx-ri/TEST_FILES.toml
-index d63dcd0..a6f2633 100644
+index d63dcd0..c20a7f9 100644
 --- a/tests/QS/regtest-kp-hfx-ri/TEST_FILES.toml
 +++ b/tests/QS/regtest-kp-hfx-ri/TEST_FILES.toml
 @@ -1,11 +1,11 @@
 -"diamond_gapw_tc.inp"         = [{matcher = "M011", tol = 1.0E-10, ref = -75.317785196716628}]
-+"diamond_gapw_tc.inp"         = [{matcher = "M011", tol = 1.0E-10, ref = -75.31780430920684}]
++"diamond_gapw_tc.inp"         = [{matcher = "M011", tol = 1.0E-10, ref = -75.31813166229675}]
  "diamond_gpw_extRI.inp"       = [{matcher = "M011", tol = 2e-10, ref = -8.149297150643863}]
  "diamond_gpw_extRI_kpsym.inp" = [
    {matcher = "M011", tol = 2e-10, ref = -8.149297150643863},
@@ -499,11 +828,13 @@ index d63dcd0..a6f2633 100644
 -"hBN_gapw_ovlp.inp"           = [{matcher = "M011", tol = 1.0E-10, ref = -86.213599739489808}]
 -"hBN_gapw_tc.inp"             = [{matcher = "M011", tol = 1.0E-10, ref = -77.588144157636464}]
 -"hBN_gapw_mix_cl_tc.inp"      = [{matcher = "M011", tol = 1.0E-10, ref = -81.58088407995704}]
-+"hBN_gapw_ovlp.inp"           = [{matcher = "M011", tol = 1.0E-10, ref = -86.21920345016659}]
-+"hBN_gapw_tc.inp"             = [{matcher = "M011", tol = 1.0E-10, ref = -77.54077809022708}]
-+"hBN_gapw_mix_cl_tc.inp"      = [{matcher = "M011", tol = 1.0E-10, ref = -81.6123293359459}]
- "hBN_gpw_pbe0.inp"            = [{matcher = "M011", tol = 1.0E-10, ref = -11.615352813480134}]
- "hBN_gpw_pbe0_kpsym.inp"      = [{matcher = "M011", tol = 1.0E-10, ref = -11.615352813480134}]
+-"hBN_gpw_pbe0.inp"            = [{matcher = "M011", tol = 1.0E-10, ref = -11.615352813480134}]
+-"hBN_gpw_pbe0_kpsym.inp"      = [{matcher = "M011", tol = 1.0E-10, ref = -11.615352813480134}]
++"hBN_gapw_ovlp.inp"           = [{matcher = "M011", tol = 1.0E-10, ref = -86.22556586573978}]
++"hBN_gapw_tc.inp"             = [{matcher = "M011", tol = 1.0E-10, ref = -77.60379762929918}]
++"hBN_gapw_mix_cl_tc.inp"      = [{matcher = "M011", tol = 1.0E-10, ref = -81.5591799837538}]
++"hBN_gpw_pbe0.inp"            = [{matcher = "M011", tol = 1.0E-10, ref = -11.61535398413637}]
++"hBN_gpw_pbe0_kpsym.inp"      = [{matcher = "M011", tol = 1.0E-10, ref = -11.61535398413637}]
 diff --git a/tests/QS/regtest-lrigpw/TEST_FILES.toml b/tests/QS/regtest-lrigpw/TEST_FILES.toml
 index 5750811..17879e0 100644
 --- a/tests/QS/regtest-lrigpw/TEST_FILES.toml
@@ -562,19 +893,22 @@ index 2c066b3..eb4d951 100644
  "H2O_block_mp2_grad.inp"     = [{matcher = "M011", tol = 1e-7, ref = -16.985937098123582}]
  "H2O_block_sos_mp2_grad.inp" = [{matcher = "M011", tol = 2e-7, ref = -17.107499610112594}]
 diff --git a/tests/QS/regtest-mp2-grad-1/TEST_FILES.toml b/tests/QS/regtest-mp2-grad-1/TEST_FILES.toml
-index ccbeb52..ea223fd 100644
+index ccbeb52..6e2714d 100644
 --- a/tests/QS/regtest-mp2-grad-1/TEST_FILES.toml
 +++ b/tests/QS/regtest-mp2-grad-1/TEST_FILES.toml
-@@ -5,6 +5,6 @@
+@@ -3,8 +3,8 @@
+ "H2O_grad_gpw_chol_off.inp"     = [{matcher = "M011", tol = 1.4e-7, ref = -16.976776306977644}]
+ "H2O_grad_gpw_single_group.inp" = [{matcher = "M011", tol = 1.4e-7, ref = -16.985937098123586}]
  "HF_dipole.inp"                 = [{matcher = "M011", tol = 7e-08, ref = -24.660454660161033}]
- "H2_H2_no_freeHFX.inp"          = [{matcher = "M011", tol = 4e-13, ref = -2.309031541650265}]
+-"H2_H2_no_freeHFX.inp"          = [{matcher = "M011", tol = 4e-13, ref = -2.309031541650265}]
++"H2_H2_no_freeHFX.inp"          = [{matcher = "M011", tol = 4e-13, ref = -2.309031541555595}]
  "H2_MP2_debug.inp"              = [{matcher = "M011", tol = 2e-10, ref = -1.146341052955259}]
 -"H2O_grad_ri-hfx.inp"           = [{matcher = "M011", tol = 1.4e-8, ref = -16.75864451216785}]
 +"H2O_grad_ri-hfx.inp"           = [{matcher = "M011", tol = 1.4e-8, ref = -16.760599624675}]
  "H2O_grad_blksize.inp"          = [{matcher = "M011", tol = 1.4e-7, ref = -16.985937098123586}]
  #EOF
 diff --git a/tests/QS/regtest-mp2-grad-2/TEST_FILES.toml b/tests/QS/regtest-mp2-grad-2/TEST_FILES.toml
-index 7e1e66d..8020a56 100644
+index 7e1e66d..309cd41 100644
 --- a/tests/QS/regtest-mp2-grad-2/TEST_FILES.toml
 +++ b/tests/QS/regtest-mp2-grad-2/TEST_FILES.toml
 @@ -1,8 +1,8 @@
@@ -586,7 +920,7 @@ index 7e1e66d..8020a56 100644
  "MOM_MP2_geoopt.inp"             = [{matcher = "M011", tol = 8e-6, ref = -14.124139213010997}]
  "H2O_MD_mme.inp"                 = [{matcher = "M011", tol = 1e-9, ref = -17.054888788316443}]
 -"O2_dyn_ri-hfx.inp"              = [{matcher = "M011", tol = 2e-10, ref = -31.5052737300918}]
-+"O2_dyn_ri-hfx.inp"              = [{matcher = "M011", tol = 2e-10, ref = -31.505273672760698}]
++"O2_dyn_ri-hfx.inp"              = [{matcher = "M011", tol = 2e-10, ref = -31.50557631116726}]
  #EOF
 diff --git a/tests/QS/regtest-ri-laplace-mp2/TEST_FILES.toml b/tests/QS/regtest-ri-laplace-mp2/TEST_FILES.toml
 index 23a99a8..92d67d0 100644
@@ -801,7 +1135,7 @@ index 0000000..e76ae25
 +  &END SUBSYS
 +&END FORCE_EVAL
 diff --git a/tests/QS/regtest-ri-mp2/TEST_FILES.toml b/tests/QS/regtest-ri-mp2/TEST_FILES.toml
-index e1f4fc6..c1a2da5 100644
+index e1f4fc6..e846abb 100644
 --- a/tests/QS/regtest-ri-mp2/TEST_FILES.toml
 +++ b/tests/QS/regtest-ri-mp2/TEST_FILES.toml
 @@ -1,8 +1,10 @@
@@ -817,7 +1151,7 @@ index e1f4fc6..c1a2da5 100644
 +"RI_MP2_H2O_NONORTHO_MME.inp"   = [{matcher = "M011", tol = 2e-10, ref = -17.093676815318748}]
 +"RI_MP2_CH3.inp"                = [{matcher = "M011", tol = 1.4e-13, ref = -7.301024981351548}]
 +"RI_MP2_CH3_single_group.inp"   = [{matcher = "M011", tol = 1.4e-13, ref = -7.301024981351549}]
-+"RI_MP2_CH3_auto.inp"           = [{matcher = "M011", tol = 1.4e-13, ref = -7.30095244153528}]
++"RI_MP2_CH3_auto.inp"           = [{matcher = "M011", tol = 1.4e-13, ref = -7.301050441889937}]
 +"RI_MP2_H2O_svd.inp"            = [{matcher = "M011", tol = 6e-10, ref = -17.049291733354963}]
 +"RI_MP2_H2_singular_V.inp"      = [{matcher = "M011", tol = 1e-9, ref = -1.150967773420375}]
 +"RI_MP2_H2_singular_metric.inp" = [{matcher = "M011", tol = 1e-9, ref = -1.151219518597907}]
@@ -835,66 +1169,82 @@ index 7254836..8cd0c89 100644
  "RI_RPA_minimax_H_atom.inp"            = [{matcher = "M011", tol = 1e-08, ref = -0.51012290148468298}]
  "RI_RPA_H2O_minimax.inp"               = [{matcher = "E_RI_RPA_correlation", tol = 1e-05, ref = -0.30158525613495}]
 diff --git a/tests/QS/regtest-rixs/TEST_FILES.toml b/tests/QS/regtest-rixs/TEST_FILES.toml
-index 018af10..511ec4d 100644
+index 018af10..7ca8641 100644
 --- a/tests/QS/regtest-rixs/TEST_FILES.toml
 +++ b/tests/QS/regtest-rixs/TEST_FILES.toml
-@@ -1,30 +1,30 @@
+@@ -1,34 +1,34 @@
  #Testing the RIXS method and the keyword combinations it involves
  "CO-PBE0.inp" = [
 -  {matcher = "XAS_excit_ener", tol = 1e-07, ref = 519.422017},
-+  {matcher = "XAS_excit_ener", tol = 1e-07, ref = 519.419931},
++  {matcher = "XAS_excit_ener", tol = 1e-07, ref = 519.430698},
    {matcher = "TDDFPT_Check_Energy", tol = 5.0E-06, ref = 0.44664392},
    {matcher = "TDDFPT_Check_Osc_Strength", tol = 1.0E-06, ref = 0.067962796}
  ]
  
  "CO-PBE0-res.inp" = [
 -  {matcher = "XAS_excit_ener", tol = 1e-07, ref = 519.422017},
-+  {matcher = "XAS_excit_ener", tol = 1e-07, ref = 519.419931},
++  {matcher = "XAS_excit_ener", tol = 1e-07, ref = 519.430698},
    {matcher = "TDDFPT_Check_Energy", tol = 5.0E-06, ref = 0.44912909},
    {matcher = "TDDFPT_Check_Osc_Strength", tol = 1.0E-06, ref = 0.074488951}
  ]
  
  "CH3-PBE-roks.inp" = [
 -  {matcher = "XAS_excit_ener", tol = 1e-07, ref = 265.668274},
-+  {matcher = "XAS_excit_ener", tol = 1e-07, ref = 265.697443},
++  {matcher = "XAS_excit_ener", tol = 1e-07, ref = 265.686529},
    {matcher = "TDDFPT_Check_Energy", tol = 5.0E-06, ref = 0.53118944},
    {matcher = "TDDFPT_Check_Osc_Strength", tol = 1.0E-06, ref = 0.024402234},
 -  {matcher = "RIXS_absorption_dipole_squared", file = "CH3-PBE-roks.rixs", tol = 1.0E-04, ref = 0.0045057},
 -  {matcher = "RIXS_emission_dipole_squared", file = "CH3-PBE-roks.rixs", tol = 1.0E-04, ref = 0.00020821}
-+  {matcher = "RIXS_absorption_dipole_squared", file = "CH3-PBE-roks.rixs", tol = 1.0E-04, ref = 0.0044753},
++  {matcher = "RIXS_absorption_dipole_squared", file = "CH3-PBE-roks.rixs", tol = 1.0E-04, ref = 0.0044837},
 +  {matcher = "RIXS_emission_dipole_squared", file = "CH3-PBE-roks.rixs", tol = 1.0E-04, ref = 0.00020818}
  ]
  
  "CH3-PBE-uks.inp" = [
 -  {matcher = "XAS_excit_ener", tol = 1e-07, ref = 265.747149},
-+  {matcher = "XAS_excit_ener", tol = 1e-07, ref = 265.775404},
++  {matcher = "XAS_excit_ener", tol = 1e-07, ref = 265.766586},
    {matcher = "TDDFPT_Check_Energy", tol = 5.0E-06, ref = 0.57948051},
    {matcher = "TDDFPT_Check_Osc_Strength", tol = 1.0E-06, ref = 0.034065264},
 -  {matcher = "RIXS_absorption_dipole_squared", file = "CH3-PBE-uks.rixs", tol = 1.0E-04, ref = 0.0044612},
 -  {matcher = "RIXS_emission_dipole_squared", file = "CH3-PBE-uks.rixs", tol = 1.0E-04, ref = 0.00087757}
-+  {matcher = "RIXS_absorption_dipole_squared", file = "CH3-PBE-uks.rixs", tol = 1.0E-04, ref = 0.0044317},
-+  {matcher = "RIXS_emission_dipole_squared", file = "CH3-PBE-uks.rixs", tol = 1.0E-04, ref = 0.00087736}
++  {matcher = "RIXS_absorption_dipole_squared", file = "CH3-PBE-uks.rixs", tol = 1.0E-04, ref = 0.0044389},
++  {matcher = "RIXS_emission_dipole_squared", file = "CH3-PBE-uks.rixs", tol = 1.0E-04, ref = 0.00087755}
  ]
  
  "H2O-PBE0.inp" = [
+-  {matcher = "XAS_excit_ener", tol = 1e-07, ref = 519.371583},
++  {matcher = "XAS_excit_ener", tol = 1e-07, ref = 519.377392},
+   {matcher = "TDDFPT_Check_Energy", tol = 5.0E-06, ref = 0.63681532},
+   {matcher = "TDDFPT_Check_Osc_Strength", tol = 1.0E-06, ref = 0.17672652}
+ ]
 @@ -40,13 +40,13 @@
  ]
  
  "Ne-LDA-e_range.inp" = [
 -  {matcher = "XAS_excit_ener", tol = 1e-08, ref = 829.640319},
-+  {matcher = "XAS_excit_ener", tol = 1e-08, ref = 829.640405},
++  {matcher = "XAS_excit_ener", tol = 1e-08, ref = 829.640383},
    {matcher = "TDDFPT_Check_Energy", tol = 5.0E-06, ref = 1.1162587},
    {matcher = "TDDFPT_Check_Osc_Strength", tol = 1.0E-06, ref = 0.20377297}
  ]
  
  "SiH4-PBE0-admm-pseudo.inp" = [
 -  {matcher = "XAS_excit_ener", tol = 1e-08, ref = 1803.939974},
-+  {matcher = "XAS_excit_ener", tol = 1e-08, ref = 1803.940112},
++  {matcher = "XAS_excit_ener", tol = 1e-08, ref = 1803.940039},
    {matcher = "TDDFPT_Check_Energy", tol = 5.0E-06, ref = 0.52370352},
    {matcher = "TDDFPT_Check_Osc_Strength", tol = 1.0E-06, ref = 0.32678429}
  ]
+diff --git a/tests/QS/regtest-rpa-cubic-scaling-2/TEST_FILES.toml b/tests/QS/regtest-rpa-cubic-scaling-2/TEST_FILES.toml
+index d032210..d9292d3 100644
+--- a/tests/QS/regtest-rpa-cubic-scaling-2/TEST_FILES.toml
++++ b/tests/QS/regtest-rpa-cubic-scaling-2/TEST_FILES.toml
+@@ -1,5 +1,5 @@
+ "H2O_md.inp"               = [{matcher = "M011", tol = 1e-9, ref = -17.139439354242377}]
+-"H2O_md_periodic.inp"      = [{matcher = "M011", tol = 1e-9, ref = -17.145673528518664}]
++"H2O_md_periodic.inp"      = [{matcher = "M011", tol = 1e-9, ref = -17.145875293663337}]
+ "H2O_dh_admm.inp"          = [{matcher = "M011", tol = 2e-8, ref = -17.39671386715791}]
+ "H2O_dh_meta.inp"          = [{matcher = "M011", tol = 1e-8, ref = -17.170722230403065}]
+ "H2O_dh_stress.inp"        = [{matcher = "M031", tol = 2e-5, ref = 241954.660374}]
 diff --git a/tests/QS/regtest-rpa-cubic-scaling/TEST_FILES.toml b/tests/QS/regtest-rpa-cubic-scaling/TEST_FILES.toml
-index a094950..805bbf6 100644
+index a094950..b69ac1d 100644
 --- a/tests/QS/regtest-rpa-cubic-scaling/TEST_FILES.toml
 +++ b/tests/QS/regtest-rpa-cubic-scaling/TEST_FILES.toml
 @@ -10,6 +10,6 @@
@@ -902,8 +1252,103 @@ index a094950..805bbf6 100644
  "RPA_kpoints_H2O_batched.inp"         = [{matcher = "M011", tol = 5e-07, ref = -17.383890113270212}]
  "Cubic_RPA_H2O_admm.inp"              = [{matcher = "E_RI_RPA_correlation", tol = 3e-06, ref = -0.30154292685898}]
 -"Cubic_RPA_CH3_ri-hfx.inp"            = [{matcher = "M011", tol = 2e-08, ref = -7.414775787676669}]
-+"Cubic_RPA_CH3_ri-hfx.inp"            = [{matcher = "M011", tol = 2e-08, ref = -7.414799471337037}]
++"Cubic_RPA_CH3_ri-hfx.inp"            = [{matcher = "M011", tol = 2e-08, ref = -7.414881213806167}]
  "Cubic_RPA_H2O_ri-hfx.inp"            = [{matcher = "E_RI_RPA_correlation", tol = 3e-06, ref = -0.30154292665509}]
+ #EOF
+diff --git a/tests/QS/regtest-rpa-realspace-kp-forces/TEST_FILES.toml b/tests/QS/regtest-rpa-realspace-kp-forces/TEST_FILES.toml
+index fbe7749..8b27921 100644
+--- a/tests/QS/regtest-rpa-realspace-kp-forces/TEST_FILES.toml
++++ b/tests/QS/regtest-rpa-realspace-kp-forces/TEST_FILES.toml
+@@ -45,10 +45,10 @@
+ # 07: all-electron H₂ with GAPW and AUTO_RI: forces and stress include the one-centre terms of -E^xc and of the
+ # relaxed density matrix; 7e-9 Ha/bohr and 0.004 bar.
+ "07_RIRS_RPA_PBE_H2_all_electron_GAPW_forces_stress.inp"                       = [
+-  {matcher = "M011", tol = 1e-6, ref = -1.181216857},
+-  {matcher = "FIST_atom_1_force_x", tol = 1e-5, ref = 0.029941786},
+-  {matcher = "QS_atom_2_force_y", tol = 1e-5, ref = -0.00791786968},
+-  {matcher = "M031", tol = 1e-5, ref = -15428.86192}
++  {matcher = "M011", tol = 1e-6, ref = -1.181291296994821},
++  {matcher = "FIST_atom_1_force_x", tol = 1e-5, ref = 0.0298905053},
++  {matcher = "QS_atom_2_force_y", tol = 1e-5, ref = -0.00790437987},
++  {matcher = "M031", tol = 1e-5, ref = -15334.448103}
+ ]
+ # 08: slab (PERIODIC XY, hexagonal cell) on an odd mesh, where the Coulomb matrix at q = 0 has one negative eigenvalue;
+ # forces and the in-plane stress; 4e-8 Ha/bohr and 0.03 bar.
+@@ -64,27 +64,27 @@
+ ]
+ # Test with cc-PVDZ basis set
+ "H2_forces_stress-cc-pvdz.inp"                                                 = [
+-  {matcher = "M011", tol = 1e-8, ref = -1.196641851654080},
+-  {matcher = "FIST_atom_1_force_x", tol = 1e-5, ref = -7.52420643E-03},
+-  {matcher = "M031", tol = 1e-5, ref = 8.59410687071E+03}
++  {matcher = "M011", tol = 1e-8, ref = -1.196808405722615},
++  {matcher = "FIST_atom_1_force_x", tol = 1e-5, ref = -0.00770227365},
++  {matcher = "M031", tol = 1e-5, ref = 8507.35640844}
+ ]
+ # 10: all-electron LiH with GAPW and FROZEN_CORE_BELOW_VBM, all AO functions on the RI-RS grid: the Li 1s band is
+ # left out of χ and kept in E^EXX; 3e-8 Ha/bohr and 0.1 bar.
+ "10_RIRS_RPA_PBE_LiH_all_electron_GAPW_frozen_core_forces_stress.inp"          = [
+-  {matcher = "E_RIRS_RPA_correlation", tol = 1e-6, ref = -0.0482617056},
++  {matcher = "E_RIRS_RPA_correlation", tol = 1e-6, ref = -0.0482600366},
+   {matcher = "M011", tol = 1e-6, ref = -7.792820592474011},
+-  {matcher = "FIST_atom_1_force_x", tol = 1e-5, ref = 1.25533828E-02},
+-  {matcher = "QS_atom_2_force_y", tol = 1e-5, ref = -6.73978158E-03},
+-  {matcher = "M031", tol = 1e-5, ref = -1.57276163067E+05}
++  {matcher = "FIST_atom_1_force_x", tol = 1e-5, ref = 0.0125557884},
++  {matcher = "QS_atom_2_force_y", tol = 1e-5, ref = -0.00674113054},
++  {matcher = "M031", tol = 1e-5, ref = -157281.531088}
+ ]
+ # 11: all-electron LiH with GAPW, FROZEN_CORE_BELOW_VBM and SEPARATE_CORE_VALENCE_BASIS: the steep Li s function is kept
+ # off the RI-RS grid, its exchange terms come from the one-centre expansion and the compensation Gaussians;
+ # even 4x3x1 mesh (q → 0 constant of the shifted q mesh); 1e-6 Ha/bohr and 3 bar.
+ "11_RIRS_RPA_PBE_LiH_all_electron_GAPW_frozen_core_off_grid_forces_stress.inp" = [
+-  {matcher = "E_RIRS_RPA_correlation", tol = 1e-6, ref = -0.0593592611},
+-  {matcher = "M011", tol = 1e-6, ref = -7.522022697038592},
+-  {matcher = "FIST_atom_1_force_x", tol = 1e-5, ref = 4.90408094E-03},
+-  {matcher = "QS_atom_2_force_y", tol = 1e-5, ref = -2.41250617E-03},
+-  {matcher = "M031", tol = 1e-5, ref = -1.05824543830E+05}
++  {matcher = "E_RIRS_RPA_correlation", tol = 1e-6, ref = -0.0593608917},
++  {matcher = "M011", tol = 1e-6, ref = -7.523603012519994},
++  {matcher = "FIST_atom_1_force_x", tol = 1e-5, ref = 0.00492435025},
++  {matcher = "QS_atom_2_force_y", tol = 1e-5, ref = -0.00242780295},
++  {matcher = "M031", tol = 1e-5, ref = -105220.51679}
+ ]
+ #EOF
+diff --git a/tests/QS/regtest-rpa-realspace-kp/TEST_FILES.toml b/tests/QS/regtest-rpa-realspace-kp/TEST_FILES.toml
+index 7e50dd6..a4f2c45 100644
+--- a/tests/QS/regtest-rpa-realspace-kp/TEST_FILES.toml
++++ b/tests/QS/regtest-rpa-realspace-kp/TEST_FILES.toml
+@@ -25,8 +25,8 @@
+ # of the Fermi-Dirac smearing (1000 K). On a 4x4x4 mesh G is kept on only 3x3x3 cells; for this short cell
+ # the metallic G is not yet small at the omitted cells and the energies depend on RI_RS/TIKHONOV.
+ "05_RIRS_RPA_PBE_H_finite_temperature.inp"            = [
+-  {matcher = "E_RIRS_RPA_EXX", tol = 1e-5, ref = -0.2727046783},
+-  {matcher = "E_RIRS_RPA_correlation", tol = 1e-5, ref = -0.104983392}
++  {matcher = "E_RIRS_RPA_EXX", tol = 1e-5, ref = -0.2726506032},
++  {matcher = "E_RIRS_RPA_correlation", tol = 1e-5, ref = -0.1050564582}
+ ]
+ # 06: two geometries (H-H distance 0.74 and 1.00 A); the gap of the second geometry is smaller, so E_GAP of
+ # the minimax grids is decreased and written to the restart file. 07 runs this restart file: E_GAP printed
+@@ -42,8 +42,8 @@
+ # Metallic hydrogen at 1000 K on an odd k mesh, where q = 0 is a mesh point: the charge neutralisation of χ removes only
+ # the fit error of the charge of the pairs i = a of the partially occupied bands (intraband response), whose exact charge is 1.
+ "08_RIRS_RPA_PBE_H_finite_temperature_odd_k.inp"      = [
+-  {matcher = "E_RIRS_RPA_EXX", tol = 1e-5, ref = -0.2690932127},
+-  {matcher = "E_RIRS_RPA_correlation", tol = 1e-5, ref = -0.0956690272}
++  {matcher = "E_RIRS_RPA_EXX", tol = 1e-5, ref = -0.2690998561},
++  {matcher = "E_RIRS_RPA_correlation", tol = 1e-5, ref = -0.0956736936}
+ ]
+ # RI-RS grid and AUTO_RI contraction read from the restart file of 01 (which runs first) in a cell 3.3 % larger than
+ # in 01; the grid points keep their distance vectors to the atoms
+@@ -60,7 +60,7 @@
+ ]
+ # all-electron LiH with Li 1s frozen: E^EXX with the core functions off the RI-RS grid
+ "11_RIRS_RPA_PBE_LiH_frozen_core.inp"                 = [
+-  {matcher = "E_RIRS_RPA_EXX", tol = 1e-6, ref = -2.3712711116},
+-  {matcher = "E_RIRS_RPA_correlation", tol = 1e-6, ref = -0.0556768071}
++  {matcher = "E_RIRS_RPA_EXX", tol = 1e-6, ref = -2.3763164442},
++  {matcher = "E_RIRS_RPA_correlation", tol = 1e-6, ref = -0.0558144347}
+ ]
  #EOF
 diff --git a/tests/QS/regtest-tddfpt-force-3/TEST_FILES.toml b/tests/QS/regtest-tddfpt-force-3/TEST_FILES.toml
 index be19c11..3857c8b 100644
@@ -922,20 +1367,20 @@ index be19c11..3857c8b 100644
  "h2o_f36.inp" = [{matcher = "E_total", tol = 5.0E-10, ref = -16.68351974714294}]
  #EOF
 diff --git a/tests/QS/regtest-xastdp/TEST_FILES.toml b/tests/QS/regtest-xastdp/TEST_FILES.toml
-index ebee27e..2416517 100644
+index ebee27e..4798f14 100644
 --- a/tests/QS/regtest-xastdp/TEST_FILES.toml
 +++ b/tests/QS/regtest-xastdp/TEST_FILES.toml
-@@ -2,20 +2,20 @@
+@@ -2,33 +2,33 @@
  #Checking that the user can spefify his own RI_XAS basis set + simple LDA
  "He-LDA-extRI_XAS.inp"              = [{matcher = "XAS_excit_ener", tol = 1e-07, ref = 25.875010}]
  #Checking that the searched excitation energies can be defined by a range
 -"Ne-LDA-e_range.inp"                = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 829.640328}]
-+"Ne-LDA-e_range.inp"                = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 829.640405}]
++"Ne-LDA-e_range.inp"                = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 829.640377}]
  #Checking the velocity form when EPS_FILTER_MATRIX removes blocks of the overlap matrix
  "He2-LDA-eps_filter_matrix.inp"     = [{matcher = "XAS_excit_ener", tol = 1e-07, ref = 23.210944}]
  #Checking full TDDFT and simple hybrid functional
 -"H2O-B3LYP-full.inp"                = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 519.822873}]
-+"H2O-B3LYP-full.inp"                = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 519.820984}]
++"H2O-B3LYP-full.inp"                = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 519.826221}]
  #Checking the ability to restart for PDOS and CUBES
  "H2O-B3LYP-full-restart.inp"        = []
  #Checking the projection over MOs in RTP/EMD. This also include projection on excitated stated prediced in xas_tdp
@@ -943,22 +1388,30 @@ index ebee27e..2416517 100644
  "H2O-projection-mo-emd.inp"         = []
  #Checking that 2 atoms of different kinds can be excited
 -"CO-PBE0.inp"                       = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 519.471902}]
-+"CO-PBE0.inp"                       = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 519.469832}]
++"CO-PBE0.inp"                       = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 519.480572}]
  #Checking the non-zero RI_REGION for better density projection
 -"C2H2-PBE-ri_region.inp"            = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 269.849841}]
-+"C2H2-PBE-ri_region.inp"            = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 269.859031}]
++"C2H2-PBE-ri_region.inp"            = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 269.854131}]
  #Checking the iterative OT solver
  "H2O-32-ot_solver.inp"              = [{matcher = "XAS_excit_ener", tol = 1e-07, ref = 500.758683}]
  #Checking truncated and shortrange operators for exchange in PBCs
-@@ -26,9 +26,9 @@
- "Ne-pbc-shortrange-sr_metric.inp"   = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 890.609224}]
- "Ne-pbc-shortrange-ovlp_metric.inp" = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 890.615305}]
+ #as well as the use of RI metrics for screening
+-"Ne-pbc-truncated.inp"              = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 890.773794}]
+-"Ne-pbc-truncated-tc_metric.inp"    = [{matcher = "XAS_excit_ener", tol = 1e-06, ref = 890.780820}]
+-"Ne-pbc-shortrange.inp"             = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 890.608044}]
+-"Ne-pbc-shortrange-sr_metric.inp"   = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 890.609224}]
+-"Ne-pbc-shortrange-ovlp_metric.inp" = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 890.615305}]
++"Ne-pbc-truncated.inp"              = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 890.784564}]
++"Ne-pbc-truncated-tc_metric.inp"    = [{matcher = "XAS_excit_ener", tol = 1e-06, ref = 890.791602}]
++"Ne-pbc-shortrange.inp"             = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 890.618476}]
++"Ne-pbc-shortrange-sr_metric.inp"   = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 890.619651}]
++"Ne-pbc-shortrange-ovlp_metric.inp" = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 890.625695}]
  #Checking the use of pseudo-potential and ADMM
 -"SiH4-PBE0-admm-pseudo.inp"         = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 146.185955}]
-+"SiH4-PBE0-admm-pseudo.inp"         = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 146.186922}]
++"SiH4-PBE0-admm-pseudo.inp"         = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 146.188747}]
  #Checking open-shell calculation with non-singlet ground state
 -"CH3-PBE-uks.inp"                   = [{matcher = "XAS_excit_ener", tol = 1e-06, ref = 265.728835}]
-+"CH3-PBE-uks.inp"                   = [{matcher = "XAS_excit_ener", tol = 1e-06, ref = 265.757181}]
++"CH3-PBE-uks.inp"                   = [{matcher = "XAS_excit_ener", tol = 1e-06, ref = 265.74827}]
  #Checking singlet, triplet, spin-conserving, spin-flip and SOC
  "Ar-HF-2p-SOC-rcs.inp"              = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 261.349222}]
  "Ar-HF-2p-SOC-os.inp"               = [{matcher = "XAS_excit_ener", tol = 1e-08, ref = 261.347679}]
