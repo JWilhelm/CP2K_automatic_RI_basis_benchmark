@@ -2,7 +2,7 @@
 
 G₀W₀<span>@</span>PBE energies of molecules with a d element, with the automatic RI basis set (`AUTO_BASIS RI_AUX SMALL`, `LARGE`, `HUGE`) of the current CP2K master (commit ba79e2b) and with the pull request (`pull_request.patch`), and with reference RI basis sets.
 
-![Figure](figure.png)
+![Figure](deviation_and_run_time.png)
 
 (a) Absolute difference to the same calculation with the RI basis set def2-QZVPP-RI, averaged over all calculated levels above −30 eV (PBE energy): all valence and semicore levels and the five lowest empty levels. (b) Run time of the whole G₀W₀ calculation on one node (128 cores, 32 MPI ranks, 4 threads).
 
