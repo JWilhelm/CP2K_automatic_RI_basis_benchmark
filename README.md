@@ -2,7 +2,7 @@
 
 G₀W₀<span>@</span>PBE energies of molecules with a d element, with the automatic RI basis set (`AUTO_BASIS RI_AUX SMALL`, `LARGE`, `HUGE`) of the current CP2K master (commit ba79e2b) and with the pull request (`pull_request.patch`), and with reference RI basis sets.
 
-![Figure](pseudopotentials_and_all_electrons.png)
+![Figure](error_and_run_time.png)
 
 Horizontal axis: number of RI functions divided by the number of orbital basis functions; the points of each line are `SMALL`, `LARGE` and `HUGE` from left to right (all electrons: `SMALL` and `HUGE`). Error: absolute difference to the same calculation with the reference RI basis set, averaged over all calculated levels above −30 eV (PBE energy), including the five lowest empty levels.
 

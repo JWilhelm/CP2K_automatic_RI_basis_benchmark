@@ -33,7 +33,7 @@ box=dict(frameon=True,fancybox=False,edgecolor='black',facecolor='white',frameal
 def legend(ax,ms,**k): ax.legend(handles=[Line2D([],[],color=x,lw=2,label=l) for x,l in(old,new)]+[Line2D([],[],color='black',marker=marker[m],ls='',ms=4.5,label=name[m]) for m in ms],**k,**box)
 legend(a,('GaMe3','node/Cu_acac_2','TiCl4','NiCO4','node/Ferrocene','ZnMe2'),loc='upper right')
 legend(b,('TiCl4','CCl4','GaMe3','SO2'),loc='upper right'); legend(c,('node/Cu_acac_2','node/Ferrocene'),loc='upper left',bbox_to_anchor=(0,.9))
-a.set_ylabel('Mean absolute error of\nG$_0$W$_0$@PBE energies (meV)'); a.set_ylim(0,350); a.yaxis.set_major_locator(MultipleLocator(50)); b.set_ylim(0,150); b.yaxis.set_major_locator(MultipleLocator(50)); b.yaxis.set_minor_locator(MultipleLocator(10)); c.set_ylabel('Run time on one node (min)'); c.set_ylim(0,None); c.yaxis.set_major_locator(MultipleLocator(10))
+a.set_ylabel('Mean absolute error of\nG$_0$W$_0$@PBE energies (meV)'); a.set_ylim(0,350); a.yaxis.set_major_locator(MultipleLocator(50)); b.set_ylim(0,150); b.yaxis.set_major_locator(MultipleLocator(50)); b.yaxis.set_minor_locator(MultipleLocator(10)); c.set_ylabel('Run time on one node (min)'); c.set_ylim(0,80); c.yaxis.set_major_locator(MultipleLocator(10))
 inset.set_ylim(0,2); inset.yaxis.set_major_locator(MultipleLocator(1)); inset.set_title('enlarged: this pull request',fontsize=6.5,pad=2); inset.tick_params(labelsize=7); inset.set_facecolor('white')
 a.set_title('Pseudopotentials',fontsize=9); b.set_title('All electrons',fontsize=9); c.set_title('Pseudopotentials',fontsize=9)
 inset.xaxis.set_major_locator(MultipleLocator(1)); inset.grid(True,color='.85',lw=.5); inset.set_axisbelow(True)
